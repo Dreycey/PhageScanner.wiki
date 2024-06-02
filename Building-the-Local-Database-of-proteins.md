@@ -6,7 +6,8 @@ This pipeline is used to download all proteins of interest from a given database
 python phagescanner.py database -c Path/To/Config.yaml \
                                 -o path/to/output/directory/ \
                                 -n name_for_files_<classname> \
-                                --cdhit_path <path to assembler executable> # currently only cd-hit is allowed.
+                                 # optional arguments below
+                                --cdhit_path <path to assembler executable OR command to call> [Defaults to `cd-hit`] # currently only cd-hit is allowed
 ```
 
 # Configuration File
