@@ -22,7 +22,7 @@ python phagescanner.py database -c Path/To/Config.yaml \
 ```
 
 # Configuration File
-This pipeline requires a configuration file for specifying the following:
+While the same configuration file can be used for all three pipelines, this pipeline requires a configuration file specifications:
 1. **DB query per protein class.** Both Uniprot and Entrez allow for declarative queries to retrieve all proteins matching a set of criteria. For example, all proteins that correspond to a particular gene ontology (GO) class.
 2. **The clustering percentage.** This is needed to prevent using the same proteins in both the training and testing sets, so it essentially removes duplicates.
 3. **The number of partitions for the training/testing split.** k-fold cross validation is used for the testing pipeline. Therefore, this database pipeline needs to split the proteins into different partitions for the downstream training pipeline.
@@ -30,7 +30,6 @@ This pipeline requires a configuration file for specifying the following:
 Each configuration file is a yaml file that contains this information. The names of the proteins classes can be changed as desired, as well as the quries used. Below is an example of this configuration file:
 ```
 clustering:
-  name: cdhit #CDHIT is the only clustering tool allowed at the moment.
   deduplication-threshold: 100
   clustering-percentage: 95
   k_partitions: 5 # number of partitions in k-fold cross validation
@@ -44,7 +43,6 @@ classes:
 **Generic template:**
 ```
 clustering:
-  name: cdhit #CDHIT is the only clustering tool allowed at the moment.
   deduplication-threshold: 100
   clustering-percentage: 95
   k_partitions: <add number of k-fold partitions>
