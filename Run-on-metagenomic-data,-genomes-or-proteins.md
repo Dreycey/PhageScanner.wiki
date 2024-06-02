@@ -1,9 +1,25 @@
 # Overview
 The prediction pipeline is used to annotate input genomes, metagenomic data, or proteins. This pipeline represents the ultimate goal and uniqueness of the tool: predict PVPs or other protein classes given DNA sequences as input. Most other machine learning tools are heavily focused on being able to only annotate proteins, where the utility of the models are not wrapped into a pipeline. This is the gap that PhageScanner fills. 
 
-# Basic Usage   
+# Basic Usage
+
+Required Arguments:
 ```
-python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ -t ("reads", "genome", or "protein") -n name_for_files_<classname> -i <input file> -v debug
+python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ \
+                                                      -t ("reads", "genome", or "protein") \
+                                                      -n name_for_files_<classname> \
+                                                      -i <input file>
+```
+
+Optional Arguments:
+```
+python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ \
+                                                      -t ("reads", "genome", or "protein") \
+                                                      -n name_for_files_<classname> \
+                                                      -i <input file> \
+                                                      -megahit_path <path to megahit exe> [Default: 'megahit']
+                                                      --phanotate_path <path to phanotate.py> [Default: 'phanotate.py']
+                                                      -v debug
 ```
 
 # Configuration File
