@@ -14,25 +14,25 @@ This guide contains directions for installing each of these dependencies for Mac
 
 ## Using Anaconda
 
-### CD-HIT
+**CD-HIT**
 - Using Conda ([see CDHIT package here](https://anaconda.org/bioconda/cd-hit))
 ```
 conda install bioconda::cd-hit
 ```
 
-### BLAST
+**BLAST**
 - using Conda ([see BLAST package here](https://anaconda.org/bioconda/blast))
 ```
 conda install bioconda::blast
 ```
 
-### Megahit
+**Megahit**
 - using Conda ([see Megahit package here](https://anaconda.org/bioconda/megahit))
 ```
 conda install bioconda::megahit
 ```
 
-### PHANOTATE
+**PHANOTATE**
 This is installed as part of the pip install (i.e. in the `requirements.txt` file)
 
 
