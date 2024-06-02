@@ -45,7 +45,7 @@ classes:
 
 # Examples
 
-- multiclass pvps
+- **Multiclass PVPs.** This database pipeline shows an example with splitting the Phage Virion Proteins (PVPs) into multiple classes for higher granularity than the binary approach.
 ```
 python phagescanner.py database -c configs/multiclass_pvps/database_multiclass.yaml -o ./benchmarking_database/ -n benchmarking -v info
 ```
