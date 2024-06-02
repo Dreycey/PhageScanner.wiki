@@ -67,7 +67,7 @@ python phagescanner.py database -c configs/binary_pvps/database_binary.yaml -o .
 
 - **Multiclass PVPs.** This is example with splitting the Phage Virion Proteins (PVPs) into multiple classes for higher granularity than the binary approach.
 ```
-python phagescanner.py database -c configs/multiclass_pvps/database_multiclass.yaml -o ./benchmarking_database/ -v info
+python phagescanner.py database -c configs/multiclass_pvps/database_multiclass.yaml -o ./multiclass_database/ -v info
 ```
 
 - **Toxin proteins.** This example shows the flexibility of the pipeline, which extends far beyond only PVPs. For example, one may want to know if a phage genome contains any toxins in order to develop a safe phage therapy cocktail.
