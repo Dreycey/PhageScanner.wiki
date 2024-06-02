@@ -2,12 +2,22 @@
 This pipeline is used to download all proteins of interest from a given database (or databases). PhageScanner allows for either UniProt of Entrez downloads and more databases can eventually be added to this set. The goal of PhageScanner is to create models to predict if a given genome (or metagenome) contains a type of general protein class (for example, toxic or phage virion protein), and this pipeline downloads the proteins for training the models.
 
 # Basic Usage
+
+Required Arguments:
 ```
 python phagescanner.py database -c Path/To/Config.yaml \
                                 -o path/to/output/directory/ \
                                 -n name_for_files_<classname> \
                                  # optional arguments below
                                 --cdhit_path <path to assembler executable OR command to call> [Defaults to `cd-hit`] # currently only cd-hit is allowed
+```
+
+Optional Arguments:
+```
+python phagescanner.py database -c Path/To/Config.yaml \
+                                -o path/to/output/directory/ \
+                                -n name_for_files_<classname> \
+                                --cdhit_path <path to assembler executable OR command to call> [Defaults to `cd-hit`]
 ```
 
 # Configuration File
