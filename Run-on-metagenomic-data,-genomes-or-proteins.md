@@ -17,7 +17,7 @@ python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/director
                                                       -t ("reads", "genome", or "protein") \
                                                       -n name_for_files_<classname> \
                                                       -i <input file> \
-                                                      -megahit_path <path to megahit exe> [Default: 'megahit']
+                                                      --megahit_path <path to megahit exe> [Default: 'megahit']
                                                       --phanotate_path <path to phanotate.py> [Default: 'phanotate.py']
                                                       -v debug
 ```
