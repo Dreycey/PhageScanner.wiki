@@ -1,4 +1,5 @@
 # Overview
+The training pipeline is used to train the models after the database pipeline has downloaded and partitioned the protein classes. The goal of this pipeline is to allow for testing many different models and the features for each model (via the configuration file). 
 
 # Basic Usage   
 ```
