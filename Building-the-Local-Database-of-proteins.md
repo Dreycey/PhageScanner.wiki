@@ -8,8 +8,6 @@ Required Arguments:
 python phagescanner.py database -c Path/To/Config.yaml \
                                 -o path/to/output/directory/ \
                                 -n name_for_files_<classname> \
-                                 # optional arguments below
-                                --cdhit_path <path to assembler executable OR command to call> [Defaults to `cd-hit`] # currently only cd-hit is allowed
 ```
 
 Optional Arguments:
