@@ -26,7 +26,7 @@ classes:
     uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
 ```
 
-Generic template:
+**Generic template:**
 ```
 clustering:
   name: cdhit #CDHIT is the only clustering tool allowed at the moment.
