@@ -7,14 +7,12 @@ Required Arguments:
 ```
 python phagescanner.py database -c Path/To/Config.yaml \
                                 -o path/to/output/directory/ \
-                                -n name_for_files_<classname> \
 ```
 
 Optional Arguments:
 ```
 python phagescanner.py database -c Path/To/Config.yaml \
                                 -o path/to/output/directory/ \
-                                -n name_for_files_<classname> \
                                 --cdhit_path <path to cd-hit executable> [Defaults to `cd-hit`] \
                                 -v debug
 ```
