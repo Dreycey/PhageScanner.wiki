@@ -5,21 +5,23 @@ The prediction pipeline is used to annotate input genomes, metagenomic data, or 
 
 Required Arguments:
 ```
-python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ \
-                                                      -t ("reads", "genome", or "protein") \
-                                                      -n name_for_files_<classname> \
-                                                      -i <input file>
+python phagescanner.py predict -c Path/To/Config.yaml \
+                               -o path/to/output/directory/ \
+                               -t ("reads", "genome", or "protein") \
+                               -n name_for_files_<classname> \
+                               -i <input file>
 ```
 
 Optional Arguments:
 ```
-python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ \
-                                                      -t ("reads", "genome", or "protein") \
-                                                      -n name_for_files_<classname> \
-                                                      -i <input file> \
-                                                      --megahit_path <path to megahit exe> [Default: 'megahit']
-                                                      --phanotate_path <path to phanotate.py> [Default: 'phanotate.py']
-                                                      -v debug
+python phagescanner.py predict -c Path/To/Config.yaml \
+                               -o path/to/output/directory/ \
+                               -t ("reads", "genome", or "protein") \
+                               -n name_for_files_<classname> \
+                               -i <input file> \
+                               --megahit_path <path to megahit exe> [Default: 'megahit']
+                               --phanotate_path <path to phanotate.py> [Default: 'phanotate.py']
+                               -v debug
 ```
 
 # Configuration File
