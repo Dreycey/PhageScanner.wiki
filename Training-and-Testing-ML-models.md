@@ -3,7 +3,10 @@ The training pipeline is used to train the models after the database pipeline ha
 
 # Basic Usage   
 ```
-python phagescanner.py train -c Path/To/Config.yaml -o path/to/output/directory/ -n name_for_files_<classname> -v debug
+python phagescanner.py train -c Path/To/Config.yaml \
+                             -o path/to/output/directory/ \
+                             --database_csv_path <path to database CSV files> \
+                             -v debug
 ```
 
 # Configuration File
