@@ -10,7 +10,8 @@ This guide contains directions for installing each of these dependencies for Mac
 - [Installation Directions for Linux and Mac](#installing-dependencies-for-linuxmac)
     - [Using miniconda](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
 - [Installation Directions for Windows](#installing-dependencies-for-windows)
-    - [Using Linux Subsystem for Windows (WSL)]()
+    - [Using Linux Subsystem for Windows (WSL)](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
+    - [Using Docker to install packages]()
 
 # Installing dependencies for Linux/Mac
 
