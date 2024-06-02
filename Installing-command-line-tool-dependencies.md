@@ -34,8 +34,10 @@ conda install bioconda::megahit
 ```
 
 **PHANOTATE**
-This is installed as part of the pip install (i.e. in the `requirements.txt` file)
-
+- using Conda ([see Phanotate package here](https://anaconda.org/bioconda/phanotate))
+```
+conda install bioconda::phanotate
+```
 
 # Installing dependencies for Windows
 There are couple of ways we recommend using PhageScanner on Windows. One method is to download the Windows Linux Subsystem (WSL) or to create a docker container for the dependencies. This guide walks through both of these options. 
