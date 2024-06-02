@@ -6,6 +6,7 @@ Thank you for your interest in PhageScanner! This wiki contains information on i
 * [Installing Command Line Tool Dependencies](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies)
 
 ## **Using Each Pipeline**
+There are three fundamental pipelines in the PhageScanner tool. Each of these pipelines feeds into the next: (1) Download the training dataset, (2) Training the machine learning models, (3) Using the models to annotate genomes and metagenomics datasets. Each pipelines is configurable to allow end-users extreme flexibility in creating new models to predict new variations of protein classes (ex. "Toxic Protein", "Phage Virion Protein", "Lysogenic").
 
 * [Step 1 - Database Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Building-the-Local-Database-of-proteins)
 * [Step 2 - Training Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Training-and-Testing-ML-models)
