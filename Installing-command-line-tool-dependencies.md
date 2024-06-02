@@ -7,7 +7,7 @@ There are several command line tools that PhageScanner uses within the pipeline.
 4. Phanotate - Used to find open reading frames in the `predict` pipeline.
 
 This guide contains directions for installing each of these dependencies for Mac, Linux, and Windows.
-- [Installation Directions for Linux](#installing-dependencies-for-linuxmac)
+- [Installation Directions for Linux and Mac](#installing-dependencies-for-linuxmac)
 - [Installation Directions for Windows](#installing-dependencies-for-windows)
 
 # Installing dependencies for Linux/Mac
