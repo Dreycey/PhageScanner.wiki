@@ -52,6 +52,7 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 2. Create a docker image for each tool:
     - [CDHIT Docker](https://hub.docker.com/r/weizhongli1987/cdhit/tags)
         - Install: `docker pull weizhongli1987/cdhit:4.8.1`
+        - Install Test: `docker run --rm weizhongli1987/cdhit:4.8.1 cd-hit -h`
     - [Megahit](https://hub.docker.com/r/vout/megahit#!)
         - Install: `docker pull vout/megahit`
         - Initial Test: `docker run --rm vout/megahit --version`
