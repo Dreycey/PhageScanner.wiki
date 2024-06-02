@@ -1,12 +1,14 @@
-There are several command line tools that PhageScanner uses within the pipeline:
+# Overview
+There are several command line tools that PhageScanner uses within the pipeline. Some of these tools are made to be used on Unix systems (many bionformatics tools are made for HPC), so this guide attempts to outline the steps for multiple operating systems. The tools needed are as follows:
 
 1. CD-HIT - used in the `database` pipeline to cluster proteins to ensure duplicates are not used during testing and training.
 2. BLAST - Blast is used as a pseudo model in both the `train` and `predict` pipelines.
 3. Megahit - Used for assembling read in the `predict` pipeline.
 4. Phanotate - Used to find open reading frames in the `predict` pipeline.
 
-[Installation Directions for Windows](#installing-dependencies-for-windows)
-
+This guide contains directions for installing each of these dependencies for Mac, Linux, and Windows.
+- [Installation Directions for Windows](#installing-dependencies-for-windows)
+- 
 
 # Installing dependencies for Linux/Mac
 
