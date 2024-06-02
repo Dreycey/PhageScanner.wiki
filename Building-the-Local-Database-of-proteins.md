@@ -27,7 +27,9 @@ While the same configuration file can be used for all three pipelines, this pipe
 2. **The clustering percentage.** This is needed to prevent using the same proteins in both the training and testing sets, so it essentially removes duplicates.
 3. **The number of partitions for the training/testing split.** k-fold cross validation is used for the testing pipeline. Therefore, this database pipeline needs to split the proteins into different partitions for the downstream training pipeline.
 
-Each configuration file is a yaml file that contains this information. The names of the proteins classes can be changed as desired, as well as the quries used. Below is an example of this configuration file:
+Each configuration file is a yaml file that contains this information. The names of the proteins classes can be changed as desired, as well as the queries used. Below is an example of this configuration file:
+
+**Example for Toxic Proteins:**
 ```
 clustering:
   deduplication-threshold: 100
