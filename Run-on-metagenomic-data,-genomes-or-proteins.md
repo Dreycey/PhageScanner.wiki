@@ -36,9 +36,6 @@ The prediction pipeline takes in a configuration file specifying the following:
 
 Example:
 ```
-assembler: MEGAHIT
-orffinder: PHANOTATE
-probability_threshold: 0.80
 models:
   - name: "PhANNs (FFNN)"
     model_path: "training_output/PhANNs (FFNN)" # local path.
@@ -57,17 +54,17 @@ models:
 
 # Examples
 
-- genomes
+- **Genomes.** Full genomes can be used as input. For example, an assembled bacteriophage genome.
 ```
-python phagescanner.py predict -c configs/multiclass_pvps/prediction_multiclass.yaml  -t "genome" -o prediction_output -n "genomes" -i examples/GCF_000912975.1_ViralProj227117_genomic.fna -v debug
-```
-
-- reads
-```
-python phagescanner.py predict -c configs/prediction.yaml -t "reads" -o prediction_output -n "OUTPREFIX" -i examples/test_c100000_n10_e0.0.fq -v debug
+python phagescanner.py predict -c configs/multiclass_config.yaml  -t "genome" -o prediction_output -n "OUTPREFIX" -i examples/GCF_000912975.1_ViralProj227117_genomic.fna -v debug
 ```
 
-- proteins
+- **Reads.** If sequencing reads (metagenomic, for example) may have proteins of interest, then these will be assembled and scanned. 
 ```
-python phagescanner.py predict -c configs/prediction.yaml -t "protein" -o prediction_output -n OUTPREFIX -i examples/Phage_Collar_proteins.fa -v debug
+python phagescanner.py predict -c configs/multiclass_config.yaml -t "reads" -o prediction_output -n "OUTPREFIX" -i examples/test_c100000_n10_e0.0.fq -v debug
+```
+
+- **Proteins.** This is an example using a fasta file with proteins. Each protein is given a specific example.
+```
+python phagescanner.py predict -c configs/multiclass_config.yaml -t "protein" -o prediction_output -n OUTPREFIX -i examples/Phage_Collar_proteins.fa -v debug
 ```
