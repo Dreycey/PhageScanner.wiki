@@ -8,7 +8,7 @@ There are several command line tools that PhageScanner uses within the pipeline:
 [Installation Directions for Windows](#-Installing-dependencies-for-Windows)
 
 
-# Installing dependencies for Windows
+# Installing dependencies for Linux/Mac
 
 ## Using Anaconda
 
