@@ -3,7 +3,7 @@ The training pipeline is used to train the models after the database pipeline ha
 
 # Basic Usage   
 ```
-python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ -t ("reads", "genome", or "protein") -n name_for_files_<classname> -i <input file> -v debug
+python phagescanner.py train -c Path/To/Config.yaml -o path/to/output/directory/ -n name_for_files_<classname> -v debug
 ```
 
 # Configuration File
