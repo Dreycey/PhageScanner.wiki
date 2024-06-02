@@ -5,9 +5,11 @@ There are several command line tools that PhageScanner uses within the pipeline:
 3. Megahit - Used for assembling read in the `predict` pipeline.
 4. Phanotate - Used to find open reading frames in the `predict` pipeline.
 
-Each of these tools can be installed in several ways. Below we show different methods for installing each of these tools.
+# Installing dependencies for Windows
 
-## CD-HIT
+## Using Anaconda
+
+### CD-HIT
 - Using Conda ([see CDHIT package here](https://anaconda.org/bioconda/cd-hit))
 ```
 conda install bioconda::cd-hit
