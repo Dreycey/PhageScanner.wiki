@@ -59,5 +59,5 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
     - [BLAST Docker](https://hub.docker.com/r/staphb/blast)
         - Install: `docker pull staphb/blast`
     - [Phanotate Docker](https://hub.docker.com/r/nanozoo/phanotate/tags)
-        - Install: 1docker pull nanozoo/phanotate:1.2.2--0e945c2`
+        - Install: `docker pull nanozoo/phanotate:1.2.2--0e945c2`
 
