@@ -9,7 +9,8 @@ python phagescanner.py predict -c Path/To/Config.yaml \
                                -o path/to/output/directory/ \
                                -t ("reads", "genome", or "protein") \
                                -n name_for_files_<classname> \
-                               -i <input file>
+                               -i <input file> \
+                               --training_output <path to training output directory>
 ```
 
 Optional Arguments:
@@ -19,6 +20,7 @@ python phagescanner.py predict -c Path/To/Config.yaml \
                                -t ("reads", "genome", or "protein") \
                                -n name_for_files_<classname> \
                                -i <input file> \
+                               --training_output <path to training output directory> \
                                --megahit_path <path to megahit exe> [Default: 'megahit']
                                --phanotate_path <path to phanotate.py> [Default: 'phanotate.py'] \
                                --probability_threshold [Default: 0.5]
