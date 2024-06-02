@@ -53,9 +53,8 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 - [CDHIT Docker Directions](https://github.com/weizhongli/cdhit/blob/master/Docker/README)
 - [Megahit](https://hub.docker.com/r/vout/megahit#!)
 
-Install: `docker pull vout/megahit`
-Initial Test: `docker run --rm vout/megahit --version`
-Test: `docker run --rm -v C:/Path/To/PhageScanner/examples:/input -v C:/path/to/output/directory:/output vout/megahit -r /input/GCF_000912975.1_ViralProj227117_genomic.fna -o /output/run1`
-Example Usage
+    - Install: `docker pull vout/megahit`
+    - Initial Test: `docker run --rm vout/megahit --version`
+    - Test: `docker run --rm -v C:/Path/To/PhageScanner/examples:/input -v C:/path/to/output/directory:/output vout/megahit -r /input/GCF_000912975.1_ViralProj227117_genomic.fna -o /output/run1`
 - 
 
