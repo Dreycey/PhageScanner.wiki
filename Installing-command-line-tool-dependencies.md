@@ -18,26 +18,22 @@ This guide contains directions for installing each of these dependencies for Mac
 ## Using Anaconda
 If you are using a mac or linux operating system (or WSL/WSL2), then anaconda one of the easiest ways to install the command line tool dependencies. To begin, follow the directions for [installing miniconda](https://docs.anaconda.com/free/miniconda/miniconda-install/). From there, create a new [virtual environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) (i.e. `conda create -n phagescanner python==3.12.3`) and install the following tools. Of note, you can also download the direct dependencies using this environment (i.e. in the root directory, run `python -m pip install -r requirements.txt`). Then the tool can be used from this environment. 
 
-**CD-HIT**
-- Using Conda ([see CDHIT package here](https://anaconda.org/bioconda/cd-hit))
+**CD-HIT** ([see CDHIT package here](https://anaconda.org/bioconda/cd-hit))
 ```
 conda install bioconda::cd-hit
 ```
 
-**BLAST**
-- using Conda ([see BLAST package here](https://anaconda.org/bioconda/blast))
+**BLAST** ([see BLAST package here](https://anaconda.org/bioconda/blast))
 ```
 conda install bioconda::blast
 ```
 
-**Megahit**
-- using Conda ([see Megahit package here](https://anaconda.org/bioconda/megahit))
+**Megahit** ([see Megahit package here](https://anaconda.org/bioconda/megahit))
 ```
 conda install bioconda::megahit
 ```
 
-**PHANOTATE**
-- using Conda ([see Phanotate package here](https://anaconda.org/bioconda/phanotate))
+**PHANOTATE** ([see Phanotate package here](https://anaconda.org/bioconda/phanotate))
 ```
 conda install bioconda::phanotate
 ```
