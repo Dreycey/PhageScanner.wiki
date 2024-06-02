@@ -1,6 +1,6 @@
-# **Installation**
+### **Installation**
 
-# **Using Each Pipeline**
+### **Using Each Pipeline**
 
 * [Database Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Building-the-Local-Database-of-proteins)
 * [Training Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Training-and-Test-ML-models)
