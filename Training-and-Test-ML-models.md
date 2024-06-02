@@ -1,9 +1,40 @@
 # Overview
-The training pipeline is used to train the models after the database pipeline has downloaded and partitioned the protein classes. The goal of this pipeline is to allow for testing many different models and the features for each model (via the configuration file). 
+The training pipeline is used to train the models after the database pipeline has downloaded and partitioned the protein classes. The goal of this pipeline is to allow for testing many different models and the features for each model (via the configuration file). The input for PhageScanner is a genome, set of genomes, or a metagenomic dataset. Therefore, the only input for the models are the primary protein sequences gleaned from the DNA sequences. To expand the potential of the models, different features are extracted from the primary sequence of the protein. PhageScanner has many different feature extractors built-in and these feature extractors can be swapped and tested for any of the models specified.
 
 # Basic Usage   
 ```
 python phagescanner.py predict -c Path/To/Config.yaml -o path/to/output/directory/ -t ("reads", "genome", or "protein") -n name_for_files_<classname> -i <input file> -v debug
+```
+
+# Configuration File
+
+The configuration file for the training pipeline holds all of the information for training the models. Overall, this pipeline requires the following information specified in the configuration file:
+
+1. **The model type to build and the feature extractors to use.** The training pipeline allows for building and testing many different models, as well as feature extractors. The configuration file needs to know which model to use, the feature extractors to use, and the name you'd like to give each model.
+2. **The dataset (i.e. output of the database pipeline).** This portion of the config requires specifying the output of the database pipeline to specify what the protein classes are and the location for those proteins.
+
+The below example shows a general example of this configuration file: 
+```
+models:
+  - name: "BLAST"
+    model_info:
+      model_name: "BLAST"
+      sequential: false
+    features:
+      - name: "PROTEINSEQ" # only option for blast
+  - name: "Baseline Model - Logistic Regression"
+    model_info:
+      model_name: "LOGREG"
+      sequential: false
+    features: # Options: "AAC", "DPC", "ISO", "PSEUDOAAC", "ATC", "CTD"
+      - name: "DPC"
+        parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
+          gap_size: 0
+classes:
+  - name: KnownToxin
+    final_csv: "toxin_database/benchmarking_KnownToxin.csv"
+  - name: Non-Toxin
+    final_csv: 'toxin_database/benchmarking_Non-Toxin.csv'
 ```
 
 # Examples
