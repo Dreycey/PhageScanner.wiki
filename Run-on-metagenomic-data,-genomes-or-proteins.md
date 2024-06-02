@@ -43,7 +43,6 @@ classes:
 models:
   - name: "PhANNs (FFNN)"
     model_path: "training_output/PhANNs (FFNN)" # local path.
-    index2class_file: "training_output/index2class_name.csv" # local path.
     model_info:
       model_name: "FFNN"
       sequential: false
