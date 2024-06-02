@@ -20,8 +20,8 @@ python phagescanner.py predict -c Path/To/Config.yaml \
                                -n name_for_files_<classname> \
                                -i <input file> \
                                --megahit_path <path to megahit exe> [Default: 'megahit']
-                               --phanotate_path <path to phanotate.py> [Default: 'phanotate.py']
-                               ----probability_threshold [Default: 0.5]
+                               --phanotate_path <path to phanotate.py> [Default: 'phanotate.py'] \
+                               --probability_threshold [Default: 0.5]
                                -v debug
 ```
 
