@@ -1,9 +1,31 @@
 # Overview
+This pipeline is used to download all proteins of interest from a given database (or databases). PhageScanner allows for either UniProt of Entrez downloads and more databases can eventually be added to this set. The goal of PhageScanner is to create models to predict if a given genome (or metagenome) contains a type of general protein class (for example, toxic or phage virion protein), and this pipeline downloads the proteins for training the models.
 
-# Basic Usage   
+# Basic Usage
 ```
 python phagescanner.py database -c Path/To/Config.yaml -o path/to/output/directory/ -n name_for_files_<classname>
 ```
+
+# Configuration File
+This pipeline requires a configuration file for specifying the following:
+1. **DB query per protein class.** Both Uniprot and Entrez allow for declarative queries to retrieve all proteins matching a set of criteria. For example, all proteins that correspond to a particular gene ontology (GO) class.
+2. **The clustering percentage.** This is needed to prevent using the same proteins in both the training and testing sets, so it essentially removes duplicates.
+3. **The number of partitions for the training/testing split.** k-fold cross validation is used for the testing pipeline. Therefore, this database pipeline needs to split the proteins into different partitions for the downstream training pipeline.
+
+Each configuration file is a yaml file that contains this information. Below is an example of this configuration file:
+```
+clustering:
+  name: cdhit
+  deduplication-threshold: 100
+  clustering-percentage: 95
+  k_partitions: 5 # number of partitions in k-fold cross validation
+classes:
+  - name: KnownToxin
+    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
+  - name: Non-Toxin
+    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
+```
+
 
 # Examples
 
