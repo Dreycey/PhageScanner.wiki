@@ -44,20 +44,20 @@ classes:
 
 - **Binary PVPs.** This is the common example of splitting proteins into being either Phage Virion Proteins (PVPs) or not. 
 ```
-python phagescanner.py train -c configs/binary_pvps/training_binary.yaml -o binary_training_output -db ./binary_database/ -v debug
+python phagescanner.py train -c configs/binary_pvps_config.yaml -o binary_training_output -db ./binary_database/ -v debug
 ```
 
 - **Multiclass PVPs.** This is example with splitting the Phage Virion Proteins (PVPs) into multiple classes for higher granularity than the binary approach.
 ```
-python phagescanner.py train -c configs/multiclass_pvps/training_multiclass.yaml -o training_output -db ./multiclass_database/ -v debug
+python phagescanner.py train -c configs/multiclass_config.yaml -o training_output -db ./multiclass_database/ -v debug
 ```
+- testing different features using baseline, logistic regression model, for the multiclass PVPs.
+```
+python phagescanner.py train -c configs/feature_testing_config.yaml -o feature_testing -db ./multiclass_database/ -v debug
+```
+
 
 - **Toxin proteins.** This example shows the flexibility of the pipeline, which extends far beyond only PVPs. For example, one may want to know if a phage genome contains any toxins in order to develop a safe phage therapy cocktail.
 ```
-python phagescanner.py train -c configs/phage_toxins/training_toxins.yaml -o phagetoxin_training -db ./toxin_database/ -v debug
-```
-
-- testing different features using baseline, logistic regression model
-```
-python phagescanner.py train -c configs/multiclass_pvps/feature_testing.yaml -o feature_testing -n TRAIN -v debug
+python phagescanner.py train -c configs/phagetoxins_config.yaml -o phagetoxin_training -db ./toxin_database/ -v debug
 ```
