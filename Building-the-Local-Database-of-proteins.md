@@ -10,7 +10,7 @@ python phagescanner.py database -h
 Required Arguments:
 ```
 python phagescanner.py database -c Path/To/Config.yaml \
-                                -o path/to/output/directory/ \
+                                -o path/to/output/directory/
 ```
 
 Optional Arguments:
