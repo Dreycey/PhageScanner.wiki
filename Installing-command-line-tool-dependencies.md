@@ -27,3 +27,20 @@ conda install bioconda::megahit
 
 ## PHANOTATE
 This is installed as part of the pip install (i.e. in the `requirements.txt` file)
+
+
+# Installing dependencies for Windows
+There are couple of ways we recommend using PhageScanner on Windows. One method is to download the Windows Linux Subsystem (WSL) or to create a docker container for the dependencies. This guide walks through both of these options. 
+
+## Windows Subsystem for Linux (WSL)
+
+1. Download the Windows Linux Subsystem (WSL) with Ubuntu 22.00.0+ [follow directions here](https://learn.microsoft.com/en-us/windows/wsl/install). 
+2. Install the dependencies using the Linux and Mac directions above. Make sure to follow the steps to verify the dependencies have been correctly installed.
+3. Download python v12 and PhageScanner. Install Phage scanner using `python -m pip install -r requirements.txt` from the root directory.
+4. From there, everything should be set! You can start testing the examples.
+
+## Create a Docker Image for each dependency.
+
+1. Follow the directions to [Install docker](https://docs.docker.com/desktop/install/windows-install/). Here we used WSL2 to install docker (instead of Hyper-V), but both should work as intended.
+2. 
+
