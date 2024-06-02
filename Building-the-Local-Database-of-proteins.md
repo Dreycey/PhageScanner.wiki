@@ -2,6 +2,10 @@
 This pipeline is used to download all proteins of interest from a given database (or databases). PhageScanner allows for either UniProt of Entrez downloads and more databases can eventually be added to this set. The goal of PhageScanner is to create models to predict if a given genome (or metagenome) contains a type of general protein class (for example, toxic or phage virion protein), and this pipeline downloads the proteins for training the models.
 
 # Basic Usage
+For Help:
+```
+python phagescanner.py database -h
+```
 
 Required Arguments:
 ```
