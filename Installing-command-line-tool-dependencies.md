@@ -49,5 +49,9 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 ## Create a Docker Image for each dependency.
 
 1. Follow the directions to [Install docker](https://docs.docker.com/desktop/install/windows-install/). Here we used WSL2 to install docker (instead of Hyper-V), but both should work as intended.
-2. 
+2. Create a docker image for each tool:
+- [CDHIT Docker Directions](https://github.com/weizhongli/cdhit/blob/master/Docker/README)
+- [Megahit](https://hub.docker.com/r/vout/megahit#!)
+`docker pull vout/megahit`
+- 
 
