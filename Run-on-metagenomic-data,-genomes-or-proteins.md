@@ -12,6 +12,7 @@ The prediction pipeline takes in a configuration file specifying the following:
 1. **The models and feature extractors to be used for annotation.** After having trained the models during the training pipeline, we now aim to use them as a tool toward annotating genomic data (i.e. assembled genomes and/or sequencing data). Therefore, the prediction pipeline requires knowing both the location of the trained models (saved locally), the mapping from index to protein class, and the feature extractors being used (order matters).
 2. **The cuttoff probability threshold.** The probability threshold cutoff allows for introducing a threshold on the confidence for the predictions. A lower cutoff allows for predictions even if a class has a low probability (i.e. sensitivity), while a higher threshold allows for increased certainty in the annotation (i.e. precision). 
 
+Example:
 ```
 assembler: MEGAHIT
 orffinder: PHANOTATE
