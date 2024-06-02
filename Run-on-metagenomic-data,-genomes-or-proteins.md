@@ -33,9 +33,13 @@ python phagescanner.py predict -c Path/To/Config.yaml \
 While the same configuration file can be used for all three pipelines, the prediction pipeline takes requires the following to be specified in the configuration file:
 
 1. **The models and feature extractors to be used for annotation.** After having trained the models during the training pipeline, we now aim to use them as a tool toward annotating genomic data (i.e. assembled genomes and/or sequencing data). Therefore, the prediction pipeline requires knowing both the location of the trained models (saved locally), the mapping from index to protein class, and the feature extractors being used (order matters). 
+2. **The protein classes.** The protein classes are used to create a mapping between the ouptut vector and the class name.
 
 **Example:**
 ```
+classes:
+  - name: PVP
+  - name: non-PVP
 models:
   - name: "PhANNs (FFNN)"
     model_path: "training_output/PhANNs (FFNN)" # local path.
