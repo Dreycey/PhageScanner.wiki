@@ -50,11 +50,14 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 
 1. Follow the directions to [Install docker](https://docs.docker.com/desktop/install/windows-install/). Here we used WSL2 to install docker (instead of Hyper-V), but both should work as intended.
 2. Create a docker image for each tool:
-    - [CDHIT Docker Directions](https://github.com/weizhongli/cdhit/blob/master/Docker/README)
+    - [CDHIT Docker](https://hub.docker.com/r/weizhongli1987/cdhit/tags)
+        - Install: `docker pull weizhongli1987/cdhit:4.8.1`
     - [Megahit](https://hub.docker.com/r/vout/megahit#!)
-
         - Install: `docker pull vout/megahit`
         - Initial Test: `docker run --rm vout/megahit --version`
         - Test: `docker run --rm -v C:/Path/To/PhageScanner/examples:/input -v C:/path/to/output/directory:/output vout/megahit -r /input/GCF_000912975.1_ViralProj227117_genomic.fna -o /output/run1`
-- 
+    - [BLAST Docker](https://hub.docker.com/r/staphb/blast)
+        - Install: `docker pull staphb/blast`
+    - [Phanotate Docker](https://hub.docker.com/r/nanozoo/phanotate/tags)
+        - Install: 1docker pull nanozoo/phanotate:1.2.2--0e945c2`
 
