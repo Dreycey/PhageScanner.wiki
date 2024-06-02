@@ -42,7 +42,6 @@ classes:
   - name: non-PVP
 models:
   - name: "PhANNs (FFNN)"
-    model_path: "training_output/PhANNs (FFNN)" # local path.
     model_info:
       model_name: "FFNN"
       sequential: false
