@@ -3,6 +3,11 @@ The prediction pipeline is used to annotate input genomes, metagenomic data, or 
 
 # Basic Usage
 
+For Help:
+```
+python phagescanner.py predict -h
+```
+
 Required Arguments:
 ```
 python phagescanner.py predict -c Path/To/Config.yaml \
