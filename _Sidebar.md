@@ -1,4 +1,4 @@
-## **Installation**
+## **Getting Started**
 
 * [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start)
 * [PhageScanner Installation Guide](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner)
