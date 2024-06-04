@@ -29,17 +29,19 @@ While the same configuration file can be used for all three pipelines, this pipe
 
 Each configuration file is a yaml file that contains this information. The names of the proteins classes can be changed as desired, as well as the queries used. Below is an example of this configuration file:
 
-**Example for Toxic Proteins:**
+**Example for Binary PVPs:**
 ```yaml
 clustering:
   deduplication-threshold: 100
-  clustering-percentage: 95
+  clustering-percentage: 90
   k_partitions: 5 # number of partitions in k-fold cross validation
 classes:
-  - name: KnownToxin
-    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
-  - name: Non-Toxin
-    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
+  - name: PVP
+    uniprot: "capsid AND cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title])"
+  - name: non-PVP
+    uniprot: "capsid NOT cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] NOT (bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title]))"
 ```
 
 **Generic template:**
