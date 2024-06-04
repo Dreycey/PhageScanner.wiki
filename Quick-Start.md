@@ -1,0 +1,2 @@
+# Overview
+This "quick start" guide walks through the core concepts of everything covered in the Wiki. It's essentially a [TLDR](https://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn%27t_read) for how to get started without reading through the other wiki pages.
