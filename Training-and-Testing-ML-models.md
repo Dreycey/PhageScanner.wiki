@@ -15,7 +15,7 @@ While the same configuration file can be used for all three pipelines, this pipe
 1. **The model type to build and the feature extractors to use.** The training pipeline allows for building and testing many different models, as well as feature extractors. The configuration file needs to know which model to use, the feature extractors to use, and the name you'd like to give each model.
 2. **The dataset (i.e. output of the database pipeline).** This portion of the config requires specifying the output of the database pipeline to specify what the protein classes are and the location for those proteins.
 
-The below example shows a general example of this configuration file: 
+**Example for Binary PVPs**: 
 ```yaml
 classes:
   - name: PVP
