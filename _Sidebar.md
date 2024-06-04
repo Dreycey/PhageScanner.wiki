@@ -1,7 +1,6 @@
-* [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start)
-
 ## **Installation**
 
+* [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start)
 * [Installing Command Line Tool Dependencies](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies)
 
 ## **Using Each Pipeline**
