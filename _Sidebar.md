@@ -9,6 +9,6 @@
 * [Step 2 - Training Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Training-and-Testing-ML-models)
 * [Step 3 - Predict Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Run-on-metagenomic-data,-genomes-or-proteins)
 
-## **Misc*
+## **Misc**
 
 * [Community Development](https://github.com/Dreycey/PhageScanner/wiki/Open-Source-Community-Development)
