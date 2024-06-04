@@ -18,29 +18,28 @@ docker run --rm dreyceyalbin/phagescanner --help
 # Run the three pipelines, sequentially:
 
 ## Database pipeline - Build the database
-    ```
-    docker run --rm \
-        -v "$(pwd)/configs:/app/configs" \
-        -v "$(pwd)/multiclass_database:/app/multiclass_database" \
-        dreyceyalbin/phagescanner database -c /app/configs/multiclass_config.yaml -o /app/multiclass_database/ -v info
-    ```
+```
+docker run --rm \
+    -v "$(pwd)/configs:/app/configs" \
+    -v "$(pwd)/multiclass_database:/app/multiclass_database" \
+    dreyceyalbin/phagescanner database -c /app/configs/multiclass_config.yaml -o /app/multiclass_database/ -v info
+```
 
 ## Training pipeline - Training and Test ML models
-    ```
-    docker run --rm \
-        -v "$(pwd)/configs:/app/configs" \
-        -v "$(pwd)/multiclass_database:/app/multiclass_database" \
-        -v "$(pwd)/training_output:/app/training_output" \
-        dreyceyalbin/phagescanner train -c /app/configs/multiclass_config.yaml -o /app/training_output --database_csv_path /app/multiclass_database/ -v debug
-    ```
+```
+docker run --rm \
+    -v "$(pwd)/configs:/app/configs" \
+    -v "$(pwd)/multiclass_database:/app/multiclass_database" \
+    -v "$(pwd)/training_output:/app/training_output" \
+    dreyceyalbin/phagescanner train -c /app/configs/multiclass_config.yaml -o /app/training_output --database_csv_path /app/multiclass_database/ -v debug
+```
 
 ## Prediction pipeline - Run on metagenomic data, genomes or proteins
-    ```
-    docker run --rm \
-        -v "$(pwd)/configs:/app/configs" \
-        -v "$(pwd)/examples:/app/examples" \
-        -v "$(pwd)/prediction_output:/app/prediction_output" \
-        -v "$(pwd)/training_output:/app/training_output" \
-        dreyceyalbin/phagescanner predict -t "genome" -c /app/configs/multiclass_config.yaml -o /app/prediction_output -n "OUTPREFIX" -tdir .\training_output\ -i /app/examples/GCF_000912975.1_ViralProj227117_genomic.fna -v debug
-    ```
-
+```
+docker run --rm \
+    -v "$(pwd)/configs:/app/configs" \
+    -v "$(pwd)/examples:/app/examples" \
+    -v "$(pwd)/prediction_output:/app/prediction_output" \
+    -v "$(pwd)/training_output:/app/training_output" \
+    dreyceyalbin/phagescanner predict -t "genome" -c /app/configs/multiclass_config.yaml -o /app/prediction_output -n "OUTPREFIX" -tdir .\training_output\ -i /app/examples/GCF_000912975.1_ViralProj227117_genomic.fna -v debug
+```
