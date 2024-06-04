@@ -42,10 +42,10 @@ python phagescanner.py train -c configs/binary_pvps_config.yaml -o binary_traini
 ```
 python phagescanner.py train -c configs/multiclass_config.yaml -o training_output -db ./multiclass_database/ -v debug
 ```
-    - testing different features using baseline, logistic regression model, for the multiclass PVPs.
-    ```
-    python phagescanner.py train -c configs/feature_testing_config.yaml -o feature_testing -db ./multiclass_database/ -v debug
-    ```
+- testing different features using baseline, logistic regression model, for the multiclass PVPs.
+```
+python phagescanner.py train -c configs/feature_testing_config.yaml -o feature_testing -db ./multiclass_database/ -v debug
+```
 
 
 - **Toxin proteins.** This example shows the flexibility of the pipeline, which extends far beyond only PVPs. For example, one may want to know if a phage genome contains any toxins in order to develop a safe phage therapy cocktail.
