@@ -40,23 +40,20 @@ While the same configuration file can be used for all three pipelines, the predi
 1. **The models and feature extractors to be used for annotation.** After having trained the models during the training pipeline, we now aim to use them as a tool toward annotating genomic data (i.e. assembled genomes and/or sequencing data). Therefore, the prediction pipeline requires knowing both the location of the trained models (saved locally), the mapping from index to protein class, and the feature extractors being used (order matters). 
 2. **The protein classes.** The protein classes are used to create a mapping between the ouptut vector and the class name.
 
-**Example:**
-```
+**Example for Binary PVPs**: 
+```yaml
 classes:
   - name: PVP
   - name: non-PVP
 models:
-  - name: "PhANNs (FFNN)"
+  - name: "PhageScanner (RNN)"
     model_info:
-      model_name: "FFNN"
-      sequential: false
+      model_name: "RNN"
+      sequential: 3
     features: # Options: "AAC", "DPC", "ISO", "PSEUDOAAC", "ATC", "CTD"
       - name: "DPC"
         parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
           gap_size: 0
-      - name: "DPC"
-        parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
-          gap_size: 2
 ```
 
 # Examples
