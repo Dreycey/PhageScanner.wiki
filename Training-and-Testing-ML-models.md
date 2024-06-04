@@ -17,17 +17,9 @@ While the same configuration file can be used for all three pipelines, this pipe
 
 The below example shows a general example of this configuration file: 
 ```yaml
-clustering:
-  deduplication-threshold: 100
-  clustering-percentage: 90
-  k_partitions: 5 # number of partitions in k-fold cross validation
 classes:
   - name: PVP
-    uniprot: "capsid AND cc_subcellular_location: virion AND reviewed: true"
-    entrez: "bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title])"
   - name: non-PVP
-    uniprot: "capsid NOT cc_subcellular_location: virion AND reviewed: true"
-    entrez: "bacteriophage[Organism] NOT (bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title]))"
 models:
   - name: "PhageScanner (RNN)"
     model_info:
