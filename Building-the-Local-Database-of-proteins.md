@@ -30,7 +30,7 @@ While the same configuration file can be used for all three pipelines, this pipe
 Each configuration file is a yaml file that contains this information. The names of the proteins classes can be changed as desired, as well as the queries used. Below is an example of this configuration file:
 
 **Example for Toxic Proteins:**
-```
+```yaml
 clustering:
   deduplication-threshold: 100
   clustering-percentage: 95
@@ -43,7 +43,7 @@ classes:
 ```
 
 **Generic template:**
-```
+```yaml
 clustering:
   deduplication-threshold: 100
   clustering-percentage: 95
