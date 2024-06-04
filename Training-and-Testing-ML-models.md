@@ -12,8 +12,8 @@ python phagescanner.py train -c Path/To/Config.yaml \
 # Minimal Configuration File Requirements
 While the same configuration file can be used for all three pipelines, this pipeline requires a configuration file specifications:
 
-1. **The model type to build and the feature extractors to use.** The training pipeline allows for building and testing many different models, as well as feature extractors. The configuration file needs to know which model to use, the feature extractors to use, and the name you'd like to give each model.
-2. **The dataset (i.e. output of the database pipeline).** This portion of the config requires specifying the output of the database pipeline to specify what the protein classes are and the location for those proteins.
+1. **The models and feature extractors to be used for annotation.** After having trained the models during the training pipeline, we now aim to use them as a tool toward annotating genomic data (i.e. assembled genomes and/or sequencing data). Therefore, the prediction pipeline requires knowing both the location of the trained models (saved locally), the mapping from index to protein class, and the feature extractors being used (order matters). 
+2. **The protein classes.** The protein classes are used to create a mapping between the output vector and the class name.
 
 **Example for Binary PVPs**: 
 ```yaml
