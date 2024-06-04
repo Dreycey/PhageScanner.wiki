@@ -3,7 +3,7 @@ Thank you for your interest in PhageScanner! This wiki contains information on i
 ## **Installation**
 **NOTE**: PhageScanner is only available on 64-bit macos and Ubuntu linux. To run the tool on windows, we recommend installing the *Ubuntu* Windows Subsystem for Linux (WSL). This limitation is due to some of the underlying tools PhageScanner uses, including: cd-hit, phanotate, and megahit. These all have C++ dependencies that are not inherently available on windows.
 
-* [Installing Command Line Tool Dependencies](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies)
+* [PhageScanner Installation Guide](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner)
 
 ## **Using Each Pipeline**
 There are three fundamental pipelines in the PhageScanner tool. Each of these pipelines feeds into the next: (1) Download the training dataset, (2) Training the machine learning models, (3) Using the models to annotate genomes and metagenomics datasets. Each pipelines is configurable to allow end-users extreme flexibility in creating new models to predict new variations of protein classes (ex. "Toxic Protein", "Phage Virion Protein", "Lysogenic").
