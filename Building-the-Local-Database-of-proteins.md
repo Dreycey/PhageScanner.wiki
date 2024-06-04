@@ -21,7 +21,7 @@ python phagescanner.py database -c Path/To/Config.yaml \
                                 -v debug
 ```
 
-# Configuration File
+# Minimal Configuration File Requirements
 While the same configuration file can be used for all three pipelines, this pipeline requires a configuration file specifications:
 1. **DB query per protein class.** Both Uniprot and Entrez allow for declarative queries to retrieve all proteins matching a set of criteria. For example, all proteins that correspond to a particular gene ontology (GO) class.
 2. **The clustering percentage.** This is needed to prevent using the same proteins in both the training and testing sets, so it essentially removes duplicates.
