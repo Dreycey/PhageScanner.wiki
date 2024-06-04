@@ -17,22 +17,22 @@ While the same configuration file can be used for all three pipelines, this pipe
 
 The below example shows a general example of this configuration file: 
 ```yaml
+clustering:
+  deduplication-threshold: 100
+  clustering-percentage: 90
+  k_partitions: 5 # number of partitions in k-fold cross validation
 classes:
-  - name: KnownToxin
-    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
-  - name: Non-Toxin
-    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
+  - name: PVP
+    uniprot: "capsid AND cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title])"
+  - name: non-PVP
+    uniprot: "capsid NOT cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] NOT (bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title]))"
 models:
-  - name: "BLAST"
+  - name: "PhageScanner (RNN)"
     model_info:
-      model_name: "BLAST"
-      sequential: false
-    features:
-      - name: "PROTEINSEQ" # only option for blast
-  - name: "Baseline Model - Logistic Regression"
-    model_info:
-      model_name: "LOGREG"
-      sequential: false
+      model_name: "RNN"
+      sequential: 3
     features: # Options: "AAC", "DPC", "ISO", "PSEUDOAAC", "ATC", "CTD"
       - name: "DPC"
         parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
