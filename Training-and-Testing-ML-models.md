@@ -34,9 +34,9 @@ models:
           gap_size: 0
 classes:
   - name: KnownToxin
-    final_csv: "toxin_database/benchmarking_KnownToxin.csv"
+    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
   - name: Non-Toxin
-    final_csv: 'toxin_database/benchmarking_Non-Toxin.csv'
+    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
 ```
 
 # Examples
