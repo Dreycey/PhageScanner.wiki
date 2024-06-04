@@ -41,6 +41,8 @@ conda install bioconda::phanotate
 # Installing dependencies for Windows
 There are couple of ways we recommend using PhageScanner on Windows. One method is to download the Windows Linux Subsystem (WSL) or to create a docker container for the dependencies. This guide walks through both of these options. 
 
+## Using Docker to Install PhageScanner
+
 ### Using the Docker image host on DockerHub
 PhageScanner is host on DockerHub at [https://hub.docker.com/r/dreyceyalbin/phagescanner](https://hub.docker.com/r/dreyceyalbin/phagescanner). This allows for easily downloading the Docker image and running the tool after installing Docker. This is the easiest way to start using PhageScanner, especially on Windows.
 
