@@ -41,26 +41,35 @@ conda install bioconda::phanotate
 # Installing dependencies for Windows
 There are couple of ways we recommend using PhageScanner on Windows. One method is to download the Windows Linux Subsystem (WSL) or to create a docker container for the dependencies. This guide walks through both of these options. 
 
+### Using the Docker image host on DockerHub
+PhageScanner is host on DockerHub at [https://hub.docker.com/r/dreyceyalbin/phagescanner](https://hub.docker.com/r/dreyceyalbin/phagescanner). This allows for easily downloading the Docker image and running the tool after installing Docker. This is the easiest way to start using PhageScanner, especially on Windows.
+
+* Pull down the docker image from DockerHub
+```
+docker pull dreyceyalbin/phagescanner
+```
+
+* Test that the help message prints
+```
+docker run --rm dreyceyalbin/phagescanner --help
+```
+
+### Building Docker image locally
+The docker image can be built locally to allow for more flexiblity. There are two steps involved in this process:
+
+* Navigate to the `Docker/` directory and run:
+```
+docker build -t dreyceyalbin/phagescanner .
+```
+
+* Test that the help message prints
+```
+docker run --rm dreyceyalbin/phagescanner --help
+```
+
 ## Windows Subsystem for Linux (WSL)
 
 1. Download the Windows Linux Subsystem (WSL) with Ubuntu 22.00.0+ [follow directions here](https://learn.microsoft.com/en-us/windows/wsl/install). 
 2. Install the dependencies using the Linux and Mac directions above. Make sure to follow the steps to verify the dependencies have been correctly installed.
 3. Download python v12 and PhageScanner. Install Phage scanner using `python -m pip install -r requirements.txt` from the root directory.
 4. From there, everything should be set! You can start testing the examples.
-
-## Create a Docker Image for each dependency. (This is still being worked on)
-
-1. Follow the directions to [Install docker](https://docs.docker.com/desktop/install/windows-install/). Here we used WSL2 to install docker (instead of Hyper-V), but both should work as intended.
-2. Create a docker image for each tool:
-    - [CDHIT Docker](https://hub.docker.com/r/weizhongli1987/cdhit/tags)
-        - Install: `docker pull weizhongli1987/cdhit:4.8.1`
-        - Install Test: `docker run --rm weizhongli1987/cdhit:4.8.1 cd-hit -h`
-    - [Megahit](https://hub.docker.com/r/vout/megahit#!)
-        - Install: `docker pull vout/megahit`
-        - Initial Test: `docker run --rm vout/megahit --version`
-        - Test: `docker run --rm -v C:/Path/To/PhageScanner/examples:/input -v C:/path/to/output/directory:/output vout/megahit -r /input/GCF_000912975.1_ViralProj227117_genomic.fna -o /output/run1`
-    - [BLAST Docker](https://hub.docker.com/r/staphb/blast)
-        - Install: `docker pull staphb/blast`
-    - [Phanotate Docker](https://hub.docker.com/r/nanozoo/phanotate/tags)
-        - Install: `docker pull nanozoo/phanotate:1.2.2--0712b1b`
-3. enable using the docker images each of the pipelines. [To be continued]
