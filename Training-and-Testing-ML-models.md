@@ -9,8 +9,7 @@ python phagescanner.py train -c Path/To/Config.yaml \
                              -v debug
 ```
 
-# Configuration File
-
+# Minimal Configuration File Requirements
 The configuration file for the training pipeline holds all of the information for training the models. Overall, this pipeline requires the following information specified in the configuration file:
 
 1. **The model type to build and the feature extractors to use.** The training pipeline allows for building and testing many different models, as well as feature extractors. The configuration file needs to know which model to use, the feature extractors to use, and the name you'd like to give each model.
