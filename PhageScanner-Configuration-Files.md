@@ -1,2 +1,2 @@
 # Overview
-Each pipeline uses a [YAML](https://en.wikipedia.org/wiki/YAML) configuration file to allow for modularity and extensibility in usage. In other words, PhageScanner can be used to detect many different categories/classes of proteins specified by an end-user. For example, if someone want to predict toxic proteins AND see where the Phage Virion Proteins are, no problem. 
+Each pipeline uses a [YAML](https://en.wikipedia.org/wiki/YAML) configuration file to allow for modularity and extensibility in usage. In other words, PhageScanner can be used to detect many different categories/classes of proteins specified by an end-user. For example, if someone wants to predict toxic proteins AND see where the Phage Virion Proteins are, no problem. 
