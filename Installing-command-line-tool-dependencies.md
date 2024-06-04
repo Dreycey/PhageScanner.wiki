@@ -70,6 +70,7 @@ docker run --rm dreyceyalbin/phagescanner --help
 ```
 
 ## Windows Subsystem for Linux (WSL)
+Another method for running PhageScanner is to download the Windows Subsystem for Linux (WSL) and install both PhageScanner and the dependencies. This method is more involved than using Docker, but it's another method that works.
 
 1. Download the Windows Linux Subsystem (WSL) with Ubuntu 22.00.0+ [follow directions here](https://learn.microsoft.com/en-us/windows/wsl/install). 
 2. Install the dependencies using the Linux and Mac directions above. Make sure to follow the steps to verify the dependencies have been correctly installed.
