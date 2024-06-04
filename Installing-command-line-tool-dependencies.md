@@ -10,7 +10,7 @@ This guide contains directions for installing each of these dependencies for Mac
 - Installation Directions for Linux and Mac
     - [Using miniconda](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
 - Installation Directions for Windows
-    - [Using Docker to install PhageScanner (and dependencies)](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-the-docker-image-host-on-dockerhub)
+    - [Using Docker to install PhageScanner (and dependencies)](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-docker-to-install-phagescanner)
     - [Using Linux Subsystem for Windows (WSL)](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
 
 # Installing dependencies for Linux/Mac
