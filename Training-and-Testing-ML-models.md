@@ -16,7 +16,12 @@ While the same configuration file can be used for all three pipelines, this pipe
 2. **The dataset (i.e. output of the database pipeline).** This portion of the config requires specifying the output of the database pipeline to specify what the protein classes are and the location for those proteins.
 
 The below example shows a general example of this configuration file: 
-```
+```yaml
+classes:
+  - name: KnownToxin
+    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
+  - name: Non-Toxin
+    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
 models:
   - name: "BLAST"
     model_info:
@@ -32,11 +37,6 @@ models:
       - name: "DPC"
         parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
           gap_size: 0
-classes:
-  - name: KnownToxin
-    uniprot: '(bacteriophage AND reviewed: true AND ((go:0090729)) OR ("Cholera toxin" AND CTX) OR ("exotoxin C" AND (go:0090729)) OR ("exotoxin A" AND "(SpeA)" AND (go:0090729)) OR ("Verotoxin" OR "shiga-like toxin" AND (go:0090729)) OR ("Botulinum toxin" AND (go:0090729)) OR ("Diphtheria toxin" AND (go:0090729)) OR ("Toxic shock" AND (go:0090729)) OR ("Ctx" AND (go:0090729)) OR ("Shiga toxin Stx" AND (go:0090729)) OR (bacteriophage AND (go:0090729)))'
-  - name: Non-Toxin
-    uniprot: 'bacteriophage NOT (go:0090729) AND reviewed: true'
 ```
 
 # Examples
