@@ -41,9 +41,9 @@ In this YAML file, there are three main sections: (1) `clustering`, (2) `classes
 ### Clustering Section
 This section explains how proteins are grouped together after being downloaded to avoid duplicates in the training and testing datasets. Here’s what needs to be specified:
 
-- **`deduplication-threshold` (integer)**: Sets how strictly duplicates are removed. For example, a setting of `100` means only exact duplicates are removed. A setting of `90` means proteins with more than 90% similarity are considered duplicates. The recommended setting is `100`.
-- **`clustering-percentage` (integer)**: Used to cluster proteins into groups after duplicates are removed. This should be set lower than the deduplication threshold to ensure variations between training and testing datasets. The recommended setting is `90`.
-- **`k_partitions` (integer)**: Determines how many partitions are created for k-fold cross validation, which impacts the amount of training data and training time. Recommended values are `5` or `10`.
+- **deduplication-threshold**: Sets how strictly duplicates are removed. For example, a setting of `100` means only exact duplicates are removed. A setting of `90` means proteins with more than 90% similarity are considered duplicates. The recommended setting is `100`.
+- **clustering-percentage**: Used to cluster proteins into groups after duplicates are removed. This should be set lower than the deduplication threshold to ensure variations between training and testing datasets. The recommended setting is `90`.
+- **k_partitions**: Determines how many partitions are created for k-fold cross validation, which impacts the amount of training data and training time. Recommended values are `5` or `10`.
 
 ### Classes Section
 This section allows you to define which protein classes to predict and include in each class based on queries:
@@ -59,7 +59,7 @@ This section details the models that will be trained for predicting each class:
 - **Model Info**:
   - **`model_name`**: Specifies the model to use. It must be one supported by PhageScanner.
   - **`sequential`**: Indicates whether the model uses a 1D or 2D input vector. Set this to `true` for models like LSTM and CNN that require 2D inputs.
-- **Features**: Defines what feature extractors to use for preparing the model's input data. For example, `Dipeptide Composition` (`DPC`) might include a `gap_size` parameter to define gaps between dinucleotides.
+- **Features**: Defines what feature extractors to use for preparing the model's input data. For example, Dipeptide Composition (`DPC`) might include a `gap_size` parameter to define gaps between dinucleotides.
 
 
 # Feature Extractors in PhageScanner
