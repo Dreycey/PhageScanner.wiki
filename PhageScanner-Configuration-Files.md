@@ -5,9 +5,9 @@ This guide walks through the configuration files and how they can be used. Examp
 
 ## Basic Example
 
-Here we will walk through a basic config example used to predict if a protein is a Phage Virion Protein (PVP) or not. 
+Here we will walk through a basic config example used to predict if a protein is a Phage Virion Protein (PVP) or not. It should be noted that one configuration file can be used for all three pipelines. 
 
-```
+```yaml
 clustering:
   deduplication-threshold: 100
   clustering-percentage: 90
@@ -33,3 +33,5 @@ models:
       - name: "CTD"
       - name: "PCP"
 ```
+
+There are three primary fields in the YAML file: (1) `clustering`, (2) `classes`, and (3) `models`.
