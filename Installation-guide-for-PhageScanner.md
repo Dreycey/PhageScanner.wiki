@@ -52,7 +52,7 @@ Docker can be used to install PhageScanner locally any on operating system. For 
     - Installation Instructions for Ubuntu: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
     - Installation Instructions for Windows: [https://docs.docker.com/desktop/install/windows-install/](https://docs.docker.com/desktop/install/windows-install/)
 
-### Using the Docker image host on DockerHub
+### Using the Docker image hosted on DockerHub
 PhageScanner is available on [DockerHub](https://hub.docker.com/r/dreyceyalbin/phagescanner), simplifying its deployment on Windows:
 
 * Download the Docker image:
