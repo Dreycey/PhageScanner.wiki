@@ -70,15 +70,15 @@ There are many feature extractors available in the PhageScanner pipeline. This a
 
 # Options for Models
 
-| Name                    | Model Specifier       | Description                                                                                          |
-|-------------------------|-----------------------|------------------------------------------------------------------------------------------------------|
-| Support Vector Machine  | `SVM`                 | A support vector machine model typically used for classification tasks.                              |
-| Feedforward Neural Network | `FFNN`            | A basic multilayer perceptron model, often used for multiclass classification in bioinformatics.     |
-| Multinomial Naive Bayes | `MULTINAIVEBAYES`     | Applies Naive Bayes classification method suitable for multinomially distributed data.               |
-| Gradient Boosting       | `GRADBOOST`           | Employs a gradient boosting framework for robust predictive modeling.                                |
-| Random Forest           | `RANDOMFOREST`        | Utilizes an ensemble of decision trees to improve prediction accuracy and control over-fitting.      |
-| BLAST                   | `BLAST`               | Uses BLAST for comparative analysis to classify sequences based on database matches.                 |
-| Logistic Regression     | `LOGREG`              | Implements logistic regression, a common statistical model for binary classification.                 |
-| Convolutional Neural Network | `CNN`            | A deep learning model that uses convolutional layers to process data in a grid-like topology.        |
-| Recurrent Neural Network| `RNN`                 | A deep learning model particularly good at processing sequences and time-series data.                |
+| Name                    | Model Specifier       | Architecture Description                                                                                           |
+|-------------------------|-----------------------|--------------------------------------------------------------------------------------------------------------------|
+| Support Vector Machine  | `SVM`                 | **Library:** Scikit-Learn. A pipeline that standardizes data using `StandardScaler` and then applies an `SVC` with probability estimates enabled. |
+| Feedforward Neural Network | `FFNN`            | **Library:** Keras. Consists of an input layer, three dense layers with 100 and 200 units respectively, ReLU activation, and dropout layers for regularization, ending in a softmax output layer. |
+| Multinomial Naive Bayes | `MULTINAIVEBAYES`     | **Library:** Scikit-Learn. Utilizes the `MultinomialNB` classifier, suitable for classification with discrete features. |
+| Gradient Boosting       | `GRADBOOST`           | **Library:** Scikit-Learn. Utilizes `GradientBoostingClassifier` with parameters set for learning rate, number of estimators, and tree depth. |
+| Random Forest           | `RANDOMFOREST`        | **Library:** Scikit-Learn. Employs the `RandomForestClassifier` with specified maximum tree depth and random state control for reproducibility. |
+| BLAST                   | `BLAST`               | **Library:** Custom BLASTWrapper. Uses local BLAST installations to compare sequences against a database, not a typical ML model but used for sequence classification. |
+| Logistic Regression     | `LOGREG`              | **Library:** Scikit-Learn. Implements `LogisticRegression` with multi-class set to 'ovr' (one-vs-rest) for binary classification. |
+| Convolutional Neural Network | `CNN`            | **Library:** Keras. Built with a `Conv1D` layer followed by `MaxPooling1D`, `BatchNormalization`, and `Flatten` layers. It also includes dense layers with dropout and L1 regularization, ending in a softmax output layer for classification. |
+| Recurrent Neural Network| `RNN`                 | **Library:** Keras. Features an `LSTM` layer for sequence processing, followed by dense layers with a large number of units (1000, 100), and concludes with a softmax layer for output. |
 
