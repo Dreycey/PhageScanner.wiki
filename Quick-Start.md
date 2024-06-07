@@ -5,6 +5,11 @@ This "quick start" guide walks through the core concepts of everything covered i
 
 The fastest way to get started with PhageScanner is by using the Docker image. If you don't want to use docker, then please use the steps used in the [installation guide](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner). The following commands can be used to install the Docker image:
 
+Download Docker (see the Docker Guides if you are new to Docker):
+- Installation Instructions for Mac: https://docs.docker.com/desktop/install/mac-install/
+- Installation Instructions for Ubuntu: https://docs.docker.com/engine/install/ubuntu/
+- Installation Instructions for Windows: https://docs.docker.com/desktop/install/windows-install/
+
 * Pull down the docker image from DockerHub
 ```
 docker pull dreyceyalbin/phagescanner
