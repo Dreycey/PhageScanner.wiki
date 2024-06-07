@@ -3,4 +3,33 @@ Each pipeline uses a [YAML](https://en.wikipedia.org/wiki/YAML) configuration fi
 
 This guide walks through the configuration files and how they can be used. Examples can be found in the repository here: [PhageScanner/configs](https://github.com/Dreycey/PhageScanner/tree/master/configs)
 
-## 
+## Basic Example
+
+Here we will walk through a basic config example used to predict if a protein is a Phage Virion Protein (PVP) or not. 
+
+```
+clustering:
+  deduplication-threshold: 100
+  clustering-percentage: 90
+  k_partitions: 5 # number of partitions in k-fold cross validation
+classes:
+  - name: PVP
+    uniprot: "capsid AND cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title])"
+  - name: non-PVP
+    uniprot: "capsid NOT cc_subcellular_location: virion AND reviewed: true"
+    entrez: "bacteriophage[Organism] NOT (bacteriophage[Organism] AND ((shaft[Title] OR sheath[Title]) AND tail[Title]) OR head-tail[Title] OR tail fiber[Title] OR portal[Title] OR minor tail[Title] OR major tail[Title] OR baseplate[Title] OR minor capsid[Title] OR major capsid[Title]))"
+models:
+  - name: "PVP-SVM (SVM)"
+    model_info:
+      model_name: "SVM"
+      sequential: false
+    features: # Options: "AAC", "DPC", "ISO", "PSEUDOAAC", "ATC", "CTD"
+      - name: "DPC"
+        parameters: # DPC must have 'gap_size' parameter. 0 for regular DPC
+          gap_size: 0
+      - name: "AAC"
+      - name: "ATC"
+      - name: "CTD"
+      - name: "PCP"
+```
