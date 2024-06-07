@@ -1,11 +1,13 @@
 # Overview
-Each pipeline uses a [YAML](https://en.wikipedia.org/wiki/YAML) configuration file to allow for modularity and extensibility in usage. In other words, PhageScanner can be used to detect many different categories/classes of proteins specified by an end-user. For example, if someone wants to predict toxic proteins AND see where the Phage Virion Proteins are, no problem. In this toy example, there would be one configuration for toxic proteins and another for PVPs. Then, during prediction, a separate configuration file can point to each model file. If one just want's to predict a specific class (PVP OR Toxic), this is also very easy. One configuration file can be used for each pipeline.
 
-This guide walks through the configuration files and how they can be used. Examples can be found in the repository here: [PhageScanner/configs](https://github.com/Dreycey/PhageScanner/tree/master/configs)
+Each pipeline in PhageScanner utilizes a [YAML](https://en.wikipedia.org/wiki/YAML) configuration file to enhance modularity and extensibility. This flexibility allows users to tailor the system to detect various classes of proteins according to specific needs. For instance, if there is a need to predict both toxic proteins and locate Phage Virion Proteins (PVPs), users can simply set up one configuration for each category. During the prediction process, separate configuration files can direct to the corresponding model files. It's also straightforward to focus on a single class, like PVP or toxic proteins, using just one configuration file per class.
+
+This guide provides an overview of the configuration files and their practical applications. Example configurations can be found in the repository here: [PhageScanner/configs](https://github.com/Dreycey/PhageScanner/tree/master/configs)
 
 ## Basic Example
 
-Here we will walk through a basic config example used to predict if a protein is a Phage Virion Protein (PVP) or not. It should be noted that one configuration file can be used for all three pipelines. 
+Below is a basic configuration example for predicting whether a protein is a Phage Virion Protein (PVP). It's important to note that a single configuration file can serve all three pipelines.
+
 
 ```yaml
 clustering:
@@ -34,4 +36,4 @@ models:
       - name: "PCP"
 ```
 
-There are three primary fields in the YAML file: (1) `clustering`, (2) `classes`, and (3) `models`.
+In this YAML file, there are three main sections: (1) `clustering`, (2) `classes`, and (3) models. The `clustering` section details how proteins are grouped after being downloaded. The `classes` section defines the target classes for the model and specifies which proteins fit into each category using queries to Uniprot and/or Entrez. The `models` section outlines which models to train and which feature extractors to use, with an example here of an SVM model, named "PVP-SVM (SVM)", utilizing five different feature types listed in the `features` section.
