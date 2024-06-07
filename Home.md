@@ -11,3 +11,7 @@ There are three fundamental pipelines in the PhageScanner tool. Each of these pi
 * [Step 1 - Database Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Building-the-Local-Database-of-proteins)
 * [Step 2 - Training Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Training-and-Testing-ML-models)
 * [Step 3 - Predict Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Run-on-metagenomic-data,-genomes-or-proteins)
+
+Each pipeline also allows for using configuration files which allow for the flexibily defining the protein classes to predict, and the models and feature extractors to use. See the below page for information on how to set up and use these configuration files:
+
+* [Step 0 - Configuration Files](https://github.com/Dreycey/PhageScanner/wiki/PhageScanner-Configuration-Files)
