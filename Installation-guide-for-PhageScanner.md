@@ -43,7 +43,14 @@ conda install bioconda::phanotate
 # Installing dependencies for Windows
 There are couple of ways we recommend using PhageScanner on Windows. One method is to download the Windows Linux Subsystem (WSL) or to create a docker container for the dependencies. This guide walks through both of these options. 
 
+
 ## Using Docker to Install PhageScanner
+Docker can be used to install PhageScanner locally any on operating system. For questions on using Docker please visit the [Docker Guide](https://docs.docker.com/guides/). In addition, there may be an interest in the resource that docker containers can use, [please see here](https://docs.docker.com/config/containers/resource_constraints/). For any questions about problems with Docker, visit the corresponding stack overflow page [here](https://stackoverflow.com/questions/tagged/dockeR).
+
+* Download Docker:
+    - Installation Instructions for Mac: [https://docs.docker.com/desktop/install/mac-install/](https://docs.docker.com/desktop/install/mac-install/)
+    - Installation Instructions for Ubuntu: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+    - Installation Instructions for Windows: [https://docs.docker.com/desktop/install/windows-install/](https://docs.docker.com/desktop/install/windows-install/)
 
 ### Using the Docker image host on DockerHub
 PhageScanner is available on [DockerHub](https://hub.docker.com/r/dreyceyalbin/phagescanner), simplifying its deployment on Windows:
@@ -60,11 +67,6 @@ docker run --rm dreyceyalbin/phagescanner --help
 
 ### Building Docker image locally
 The docker image can be built locally to allow for more flexibility. There are two steps involved in this process:
-
-* Download Docker:
-    - Installation Instructions for Mac: [https://docs.docker.com/desktop/install/mac-install/](https://docs.docker.com/desktop/install/mac-install/)
-    - Installation Instructions for Ubuntu: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
-    - Installation Instructions for Windows: [https://docs.docker.com/desktop/install/windows-install/](https://docs.docker.com/desktop/install/windows-install/)
 
 * Navigate to the `Docker/` directory and build the image:
 ```
