@@ -36,4 +36,4 @@ models:
       - name: "PCP"
 ```
 
-In this YAML file, there are three main sections: (1) `clustering`, (2) `classes`, and (3) models. The `clustering` section details how proteins are grouped after being downloaded. The `classes` section defines the target classes for the model and specifies which proteins fit into each category using queries to Uniprot and/or Entrez. The `models` section outlines which models to train and which feature extractors to use, with an example here of an SVM model, named "PVP-SVM (SVM)", utilizing five different feature types listed in the `features` section.
+In this YAML file, there are three main sections: (1) `clustering`, (2) `classes`, and (3) `models`. The `clustering` section details how proteins are grouped after being downloaded. The `classes` section defines the target classes for the model and specifies which proteins fit into each category using queries to Uniprot and/or Entrez. The `models` section outlines which models to train and which feature extractors to use, with an example here of an SVM model, named "PVP-SVM (SVM)", utilizing five different feature types listed in the `features` section.
