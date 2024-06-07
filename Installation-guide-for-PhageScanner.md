@@ -18,7 +18,7 @@ Directions for installing these dependencies are provided for Mac, Linux, and Wi
 # Installing dependencies for Linux/Mac
 
 ## Using Anaconda
-For Mac or Linux (including WSL/WSL2), Anaconda simplifies the installation of command line tool dependencies. Start by [installing miniconda](https://docs.anaconda.com/free/miniconda/miniconda-install/). Then, create a new [virtual environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) (e.g., conda create -n phagescanner python==3.12.3) and install the following tools:
+For Mac or Linux (including WSL/WSL2), Anaconda simplifies the installation of command line tool dependencies. Start by [installing miniconda](https://docs.anaconda.com/free/miniconda/miniconda-install/). Then, create a new [virtual environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) (e.g., `conda create -n phagescanner python==3.12.3`) and install the following tools:
 
 **CD-HIT** ([see CDHIT package here](https://anaconda.org/bioconda/cd-hit))
 ```
