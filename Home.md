@@ -3,7 +3,7 @@
 Thank you for your interest in PhageScanner! This wiki serves as the official documentation and will be continuously updated. It contains comprehensive details on how to install, configure, and use PhageScanner, along with practical examples. For a quick start, you may prefer to begin with our [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start).
 
 ## Installation
-**NOTE**: PhageScanner is compatible with 64-bit macOS and Ubuntu Linux only. For Windows users, we recommend using the Docker image or installing the Ubuntu Windows Subsystem for Linux (WSL), due to certain C++ dependencies in tools like cd-hit, phanotate, and megahit, which are not natively supported on Windows.
+**NOTE**: PhageScanner is compatible with 64-bit macOS and Ubuntu Linux only. For Windows users, we recommend using the Docker image or installing the Ubuntu Windows Subsystem for Linux (WSL), due to certain C++ dependencies in tools like cd-hit, phanotate, and megahit, which are not natively supported on Windows. However, the best option for using PhageScanner is to use macOS or Linux.
 
 * [PhageScanner Installation Guide](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner)
 
