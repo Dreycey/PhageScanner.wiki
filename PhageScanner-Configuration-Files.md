@@ -38,16 +38,31 @@ models:
 
 In this YAML file, there are three main sections: (1) `clustering`, (2) `classes`, and (3) `models`. The `clustering` section details how proteins are grouped after being downloaded. The `classes` section defines the target classes for the model and specifies which proteins fit into each category using queries to Uniprot and/or Entrez. The `models` section outlines which models to train and which feature extractors to use, with an example here of an SVM model, named "PVP-SVM (SVM)", utilizing five different feature types listed in the `features` section.
 
-### The "clustering" section
-As mentioned, this section contains information regarding how the proteins are grouped (i.e. clustered) after having been downloaded. The proteins are clustered to prevent duplicates from showing up in both the testing and training datasets (the CDHIT command line tool is used to perform this operation). There are three subsections that need to be specified here:
+### Clustering Section
+This section explains how proteins are grouped together after being downloaded to avoid duplicates in the training and testing datasets. Here’s what needs to be specified:
 
-- `deduplication-threshold` (int) - This is the threshold used for removing duplicates. If the this is set to 100, then any proteins that share the exact same sequence identity will be removed. If 90, then any proteins that share more than 90% sequence identity will be removed, leaving only one.  (we recommend `100`)
-- `clustering-percentage` (int) - This threshold is applied *after* the deduplication threshold for clustering proteins into groups. This parameter is used to restrict the sequence similarity between proteins in different partitions so the testing and training datasets don't share similar proteins. This should be lower than the deduplication threshold. (we recommend `90`)
-- `k_partitions` (int) - This parameter specifies the number of partitions that need to be created for [k-fold cross validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) during the training pipeline. Increasing this size amounts to allowing for more training data to be used during model training iteration, though it increases the amount of time to train since each model is tested. (we recommend `5` or `10`)
+- **`deduplication-threshold` (integer)**: Sets how strictly duplicates are removed. For example, a setting of `100` means only exact duplicates are removed. A setting of `90` means proteins with more than 90% similarity are considered duplicates. The recommended setting is `100`.
+- **`clustering-percentage` (integer)**: Used to cluster proteins into groups after duplicates are removed. This should be set lower than the deduplication threshold to ensure variations between training and testing datasets. The recommended setting is `90`.
+- **`k_partitions` (integer)**: Determines how many partitions are created for k-fold cross validation, which impacts the amount of training data and training time. Recommended values are `5` or `10`.
 
-### The "classes" section
+### Classes Section
+This section allows you to define which protein classes to predict and include in each class based on queries:
 
-### Feature Extractors in PhageScanner
+- **Class Names**: Each class must have a user-specified name like `PVPs`, `Toxic`, or `DNAInvolved`. This name is used during predictions to label the coding regions.
+- **Protein Queries**: Include a `uniprot` and/or `entrez` query for each class to specify which proteins belong to that class. This is a common practice in modeling to ensure reproducibility.
+- **Flexibility**: You can define anywhere from 2 to N classes, providing significant flexibility in how many types of proteins you can classify.
+
+### Models Section
+This section details the models that will be trained for predicting each class:
+
+- **Model Name**: User-specified and should match one of the models available in PhageScanner.
+- **Model Info**:
+  - **`model_name`**: Specifies the model to use. It must be one supported by PhageScanner.
+  - **`sequential`**: Indicates whether the model uses a 1D or 2D input vector. Set this to `true` for models like LSTM and CNN that require 2D inputs.
+- **Features**: Defines what feature extractors to use for preparing the model's input data. For example, `Dipeptide Composition` (`DPC`) might include a `gap_size` parameter to define gaps between dinucleotides.
+
+
+# Feature Extractors in PhageScanner
 
 The PhageScanner pipeline offers a variety of feature extractors, providing flexibility to test different features with the available models and facilitating the reproduction of models used in the scientific literature. Below is a table of available feature extractors in PhageScanner. Each feature extractor can be combined as shown in the examples. It is important to note that vectors returned from each feature extractor are concatenated to create the final vector used for each model. Thus, the impact of adding multiple features should be carefully considered beforehand.
 
@@ -66,7 +81,7 @@ The PhageScanner pipeline offers a variety of feature extractors, providing flex
 | Hashed Sequence                  | `HASH_SEQ`           | Configurable (e.g., 50)         | Creates a hashed feature vector of the protein sequence to manage large data efficiently.       |
 | Protein Sequence                 | `PROTEINSEQ`         | Sequence length                 | Returns the raw sequence of the protein without any transformation.                             |
 
-### Model Options in PhageScanner
+# Model Options in PhageScanner
 
 PhageScanner supports several models, with potential for extension through community contributions or specific requests. Each model listed below includes its configuration file specifier along with a description and the library used.
 
