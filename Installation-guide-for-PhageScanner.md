@@ -6,7 +6,9 @@ PhageScanner incorporates several command line tools within its pipeline, many o
 3. Megahit - Assembles reads in the `predict` pipeline.
 4. Phanotate - Used to identify open reading frames in the `predict` pipeline.
 
-This guide contains directions for installing each of these dependencies for Mac, Linux, and Windows.
+# Using this Wiki (Table of Contents)
+Directions for installing these dependencies are provided for Mac, Linux, and Windows:
+
 - Installation Directions for Linux and Mac
     - [Using miniconda](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
 - Installation Directions for Windows
