@@ -1,10 +1,10 @@
 # Overview
-There are several command line tools that PhageScanner uses within the pipeline. Some of these tools are made to be used on Unix systems (many bionformatics tools are made for HPC), so this guide attempts to outline the steps for multiple operating systems. The tools needed are as follows:
+PhageScanner incorporates several command line tools within its pipeline, many of which are designed for Unix systems, common in bioinformatics for use on HPCs. This guide outlines installation steps for multiple operating systems. The necessary tools include:
 
-1. CD-HIT - used in the `database` pipeline to cluster proteins to ensure duplicates are not used during testing and training.
+1. CD-HIT - Clusters proteins in the `database` pipeline to avoid duplicates during testing and training.
 2. BLAST - Blast is used as a pseudo model in both the `train` and `predict` pipelines.
-3. Megahit - Used for assembling read in the `predict` pipeline.
-4. Phanotate - Used to find open reading frames in the `predict` pipeline.
+3. Megahit - Assembles reads in the `predict` pipeline.
+4. Phanotate - Used to identify open reading frames in the `predict` pipeline.
 
 This guide contains directions for installing each of these dependencies for Mac, Linux, and Windows.
 - Installation Directions for Linux and Mac
@@ -44,8 +44,6 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 ## Using Docker to Install PhageScanner
 
 ### Using the Docker image host on DockerHub
-PhageScanner is host on DockerHub at [https://hub.docker.com/r/dreyceyalbin/phagescanner](https://hub.docker.com/r/dreyceyalbin/phagescanner). This allows for easily downloading the Docker image and running the tool after installing Docker. This is the easiest way to start using PhageScanner, especially on Windows.
-
 PhageScanner is available on [DockerHub](https://hub.docker.com/r/dreyceyalbin/phagescanner), simplifying its deployment on Windows:
 
 * Download the Docker image:
