@@ -47,11 +47,9 @@ As mentioned, this section contains information regarding how the proteins are g
 
 ### The "classes" section
 
-### The "models" section
+### Feature Extractors in PhageScanner
 
-# Options for feature extractors
-There are many feature extractors available in the PhageScanner pipeline. This allows for easily testing different features with the available models. In addition, this gives a lot of flexibility in reproducing other models used in the literature. The table below outlines the feature extractors available in PhageScanner, and each feature extractor can be combined as shown in the example. Of note, the vectors returned from each feature extractor are concatenated to create the final vector used for each model. Therefore, adding too many features should also be considered in advance. 
-
+The PhageScanner pipeline offers a variety of feature extractors, providing flexibility to test different features with the available models and facilitating the reproduction of models used in the scientific literature. Below is a table of available feature extractors in PhageScanner. Each feature extractor can be combined as shown in the examples. It is important to note that vectors returned from each feature extractor are concatenated to create the final vector used for each model. Thus, the impact of adding multiple features should be carefully considered beforehand.
 
 | Name                             | Config Specifier     | Vector Size                     | Description                                                                                     |
 |----------------------------------|----------------------|---------------------------------|-------------------------------------------------------------------------------------------------|
@@ -68,17 +66,19 @@ There are many feature extractors available in the PhageScanner pipeline. This a
 | Hashed Sequence                  | `HASH_SEQ`           | Configurable (e.g., 50)         | Creates a hashed feature vector of the protein sequence to manage large data efficiently.       |
 | Protein Sequence                 | `PROTEINSEQ`         | Sequence length                 | Returns the raw sequence of the protein without any transformation.                             |
 
-# Options for Models
+### Model Options in PhageScanner
+
+PhageScanner supports several models, with potential for extension through community contributions or specific requests. Each model listed below includes its configuration file specifier along with a description and the library used.
 
 | Name                    | Model Specifier       | Architecture Description                                                                                           |
 |-------------------------|-----------------------|--------------------------------------------------------------------------------------------------------------------|
-| Support Vector Machine  | `SVM`                 | **Library:** Scikit-Learn. A pipeline that standardizes data using `StandardScaler` and then applies an `SVC` with probability estimates enabled. |
-| Feedforward Neural Network | `FFNN`            | **Library:** Keras. Consists of an input layer, three dense layers with 100 and 200 units respectively, ReLU activation, and dropout layers for regularization, ending in a softmax output layer. |
-| Multinomial Naive Bayes | `MULTINAIVEBAYES`     | **Library:** Scikit-Learn. Utilizes the `MultinomialNB` classifier, suitable for classification with discrete features. |
-| Gradient Boosting       | `GRADBOOST`           | **Library:** Scikit-Learn. Utilizes `GradientBoostingClassifier` with parameters set for learning rate, number of estimators, and tree depth. |
-| Random Forest           | `RANDOMFOREST`        | **Library:** Scikit-Learn. Employs the `RandomForestClassifier` with specified maximum tree depth and random state control for reproducibility. |
-| BLAST                   | `BLAST`               | **Library:** Custom BLASTWrapper. Uses local BLAST installations to compare sequences against a database, not a typical ML model but used for sequence classification. |
-| Logistic Regression     | `LOGREG`              | **Library:** Scikit-Learn. Implements `LogisticRegression` with multi-class set to 'ovr' (one-vs-rest) for binary classification. |
-| Convolutional Neural Network | `CNN`            | **Library:** Keras. Built with a `Conv1D` layer followed by `MaxPooling1D`, `BatchNormalization`, and `Flatten` layers. It also includes dense layers with dropout and L1 regularization, ending in a softmax output layer for classification. |
-| Recurrent Neural Network| `RNN`                 | **Library:** Keras. Features an `LSTM` layer for sequence processing, followed by dense layers with a large number of units (1000, 100), and concludes with a softmax layer for output. |
+| Support Vector Machine  | `SVM`                 | **Library:** Scikit-Learn. Standardizes data using `StandardScaler` followed by `SVC` with probability estimates.  |
+| Feedforward Neural Network | `FFNN`            | **Library:** Keras. Consists of an input layer, multiple dense layers with ReLU activation and dropout, ending in a softmax output layer. |
+| Multinomial Naive Bayes | `MULTINAIVEBAYES`     | **Library:** Scikit-Learn. Utilizes `MultinomialNB` suitable for classification with discrete features.             |
+| Gradient Boosting       | `GRADBOOST`           | **Library:** Scikit-Learn. Utilizes `GradientBoostingClassifier` with specific settings for robust modeling.        |
+| Random Forest           | `RANDOMFOREST`        | **Library:** Scikit-Learn. Uses `RandomForestClassifier` with controlled tree depth and random state.               |
+| BLAST                   | `BLAST`               | **Library:** Custom BLASTWrapper. Compares sequences against a database for classification.                         |
+| Logistic Regression     | `LOGREG`              | **Library:** Scikit-Learn. Implements `LogisticRegression` for binary classification with 'ovr' setting.            |
+| Convolutional Neural Network | `CNN`            | **Library:** Keras. Features convolutional layers, pooling, batch normalization, and dense layers with a softmax output. |
+| Recurrent Neural Network| `RNN`                 | **Library:** Keras. Includes an `LSTM
 
