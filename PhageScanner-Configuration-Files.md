@@ -57,7 +57,7 @@ There are many feature extractors available in the PhageScanner pipeline. This a
 |----------------------------------|----------------------|---------------------------------|-------------------------------------------------------------------------------------------------|
 | Amino Acid Composition           | `AAC`                | 20                              | Calculates the frequency of each amino acid in the protein.                                      |
 | Dipeptide Composition            | `DPC`                | 400 (20x20)   (optional parameter: `gap_size`)                  | Analyzes the frequency of two adjacent amino acids, optionally separated by a specified gap.    |
-| Tripeptide Composition           | `TPC`                | 8000 (20x20x20)   (optional parameter: `gap_size`)                | Measures the frequency of tripeptides, i.e., sequences of three consecutive amino acids.        |
+| Tripeptide Composition           | `TPC`                | 8000 (20x20x20)                | Measures the frequency of tripeptides, i.e., sequences of three consecutive amino acids.        |
 | Isoelectric Point                | `ISO`                | 1                               | Determines the isoelectric point of a protein, indicating at which pH it carries no net charge. |
 | Pseudo-Amino Acid Composition    | `PSEUDOAAC`          | Variable (20+ custom features)  | Calculates a modified amino acid composition that includes additional biological information.   |
 | Atomic Composition               | `ATC`                | 5 (C, H, N, O, S)               | Computes the frequency of various atoms present within the protein's amino acids.               |
