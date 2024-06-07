@@ -50,21 +50,22 @@ As mentioned, this section contains information regarding how the proteins are g
 ### The "models" section
 
 # Options for feature extractors
+There are many feature extractors available in the PhageScanner pipeline. This allows for easily testing different features with the available models. In addition, this gives a lot of flexibility in reproducing other models used in the literature. The table below outlines the feature extractors available in PhageScanner, and each feature extractor can be combined as shown in the example. Of note, the vectors returned from each feature extractor are concatenated to create the final vector used for each model. Therefore, adding too many features should also be considered in advance. 
 
 
-| Name                     | Abbreviation | Config Specifier | Description                                                                                     |
-|--------------------------|--------------|------------------|-------------------------------------------------------------------------------------------------|
-| Amino Acid Composition   | AAC          | `aac`            | Calculates the frequency of each amino acid in the protein.                                      |
-| Dipeptide Composition    | DPC          | `dpc`            | Analyzes the frequency of two adjacent amino acids, optionally separated by a specified gap.    |
-| Tripeptide Composition   | TPC          | `tpc`            | Measures the frequency of tripeptides, i.e., sequences of three consecutive amino acids.        |
-| Isoelectric Point        | ISO          | `iso`            | Determines the isoelectric point of a protein, indicating at which pH it carries no net charge. |
-| Pseudo-Amino Acid Composition | PSEUDOAAC  | `pseudoaac`      | Calculates a modified amino acid composition that includes additional biological information.   |
-| Atomic Composition       | ATC          | `atc`            | Computes the frequency of various atoms present within the protein's amino acids.               |
-| Composition, Transition, Distribution | CTD   | `ctd`            | Analyzes the composition, transition, and distribution of amino acid properties in a protein.   |
-| Protein Chemical Properties | PCP        | `pcp`            | Extracts a profile of chemical properties like hydrophobicity and charge from the protein.      |
-| Chemical Features        | CHEMFEATURES | `chemfeatures`   | Obtains a wide range of chemical and physical properties of the protein.                        |
-| Sequential One-Hot       | SEQUENTIALONEHOT | `onehot`       | Generates a one-hot encoded matrix representing the protein sequence for deep learning models.  |
-| Hashed Sequence          | HASH_SEQ     | `hash_seq`       | Creates a hashed feature vector of the protein sequence to manage large data efficiently.       |
-| Protein Sequence         | PROTEINSEQ   | `protein_seq`    | Returns the raw sequence of the protein without any transformation.                             |
+| Name                             | Config Specifier     | Vector Size                     | Description                                                                                     |
+|----------------------------------|----------------------|---------------------------------|-------------------------------------------------------------------------------------------------|
+| Amino Acid Composition           | `AAC`                | 20                              | Calculates the frequency of each amino acid in the protein.                                      |
+| Dipeptide Composition            | `DPC`                | 400 (20x20)                     | Analyzes the frequency of two adjacent amino acids, optionally separated by a specified gap.    |
+| Tripeptide Composition           | `TPC`                | 8000 (20x20x20)                 | Measures the frequency of tripeptides, i.e., sequences of three consecutive amino acids.        |
+| Isoelectric Point                | `ISO`                | 1                               | Determines the isoelectric point of a protein, indicating at which pH it carries no net charge. |
+| Pseudo-Amino Acid Composition    | `PSEUDOAAC`          | Variable (20+ custom features)  | Calculates a modified amino acid composition that includes additional biological information.   |
+| Atomic Composition               | `ATC`                | 5 (C, H, N, O, S)               | Computes the frequency of various atoms present within the protein's amino acids.               |
+| Composition, Transition, Distribution | `CTD`         | Variable                        | Analyzes the composition, transition, and distribution of amino acid properties in a protein.   |
+| Protein Chemical Properties      | `PCP`                | 10+ based on specific properties| Extracts a profile of chemical properties like hydrophobicity and charge from the protein.      |
+| Chemical Features                | `CHEMFEATURES`       | 16+ based on complex attributes | Obtains a wide range of chemical and physical properties of the protein.                        |
+| Sequential One-Hot               | `SEQUENTIALONEHOT`   | 2000x20 (or sequence length x 20)| Generates a one-hot encoded matrix representing the protein sequence for deep learning models.  |
+| Hashed Sequence                  | `HASH_SEQ`           | Configurable (e.g., 50)         | Creates a hashed feature vector of the protein sequence to manage large data efficiently.       |
+| Protein Sequence                 | `PROTEINSEQ`         | Sequence length                 | Returns the raw sequence of the protein without any transformation.                             |
 
 
