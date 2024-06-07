@@ -41,9 +41,9 @@ In this YAML file, there are three main sections: (1) `clustering`, (2) `classes
 ### The "clustering" section
 As mentioned, this section contains information regarding how the proteins are grouped (i.e. clustered) after having been downloaded. The proteins are clustered to prevent duplicates from showing up in both the testing and training datasets (the CDHIT command line tool is used to perform this operation). There are three subsections that need to be specified here:
 
-- `deduplication-threshold` (int) - 
-- `clustering-percentage` (int) - 
-- `k_partitions` (int) - This parameter specifies the number of partitions that need to be created for [k-fold cross validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) during the training pipeline. 
+- `deduplication-threshold` (int) - This is the threshold used for removing duplicates. If the this is set to 100, then any proteins that share the exact same sequence identity will be removed. If 90, then any proteins that share more than 90% sequence identity will be removed, leaving only one.  (we recommend `100`)
+- `clustering-percentage` (int) - This threshold is applied *after* the deduplication threshold for clustering proteins into groups. This parameter is used to restrict the sequence similarity between proteins in different partitions so the testing and training datasets don't share similar proteins. This should be lower than the deduplication threshold. (we recommend `90`)
+- `k_partitions` (int) - This parameter specifies the number of partitions that need to be created for [k-fold cross validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) during the training pipeline. Increasing this size amounts to allowing for more training data to be used during model training iteration, though it increases the amount of time to train since each model is tested. (we recommend `5` or `10`)
 
 ### The "classes" section
 
