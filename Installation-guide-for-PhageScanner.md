@@ -6,6 +6,8 @@ PhageScanner incorporates several command line tools within its pipeline, many o
 3. Megahit - Assembles reads in the `predict` pipeline.
 4. Phanotate - Used to identify open reading frames in the `predict` pipeline.
 
+**NOTE**: PhageScanner is optimized for 64-bit macOS and Ubuntu Linux. Windows users can utilize the tool via the Docker image or by installing the Ubuntu Windows Subsystem for Linux (WSL). This workaround is necessary because some dependencies, such as cd-hit, phanotate, and megahit, rely on C++ libraries not natively supported on Windows. For the best experience, we recommend using PhageScanner on macOS or Linux.
+
 # Installation Options (Table of Contents)
 Directions for installing these dependencies are provided for Mac, Linux, and Windows:
 
