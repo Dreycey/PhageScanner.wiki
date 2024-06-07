@@ -46,33 +46,37 @@ There are couple of ways we recommend using PhageScanner on Windows. One method 
 ### Using the Docker image host on DockerHub
 PhageScanner is host on DockerHub at [https://hub.docker.com/r/dreyceyalbin/phagescanner](https://hub.docker.com/r/dreyceyalbin/phagescanner). This allows for easily downloading the Docker image and running the tool after installing Docker. This is the easiest way to start using PhageScanner, especially on Windows.
 
-* Pull down the docker image from DockerHub
+PhageScanner is available on [DockerHub](https://hub.docker.com/r/dreyceyalbin/phagescanner), simplifying its deployment on Windows:
+
+* Download the Docker image:
 ```
 docker pull dreyceyalbin/phagescanner
 ```
 
-* Test that the help message prints
+* Verify the installation:
 ```
 docker run --rm dreyceyalbin/phagescanner --help
 ```
 
 ### Building Docker image locally
-The docker image can be built locally to allow for more flexiblity. There are two steps involved in this process:
+The docker image can be built locally to allow for more flexibility. There are two steps involved in this process:
 
-* Navigate to the `Docker/` directory and run:
+* Navigate to the `Docker/` directory and build the image:
 ```
 docker build -t dreyceyalbin/phagescanner .
 ```
 
-* Test that the help message prints
+* Test the image:
 ```
 docker run --rm dreyceyalbin/phagescanner --help
 ```
 
 ## Windows Subsystem for Linux (WSL)
-Another method for running PhageScanner is to download the Windows Subsystem for Linux (WSL) and install both PhageScanner and the dependencies. This method is more involved than using Docker, but it's another method that works.
+Another option is using the Windows Subsystem for Linux:
 
-1. Download the Windows Linux Subsystem (WSL) with Ubuntu 22.00.0+ [follow directions here](https://learn.microsoft.com/en-us/windows/wsl/install). 
+1. Install WSL with Ubuntu 22.00.0+ [following these directions.](https://learn.microsoft.com/en-us/windows/wsl/install). 
 2. Install the dependencies using the Linux and Mac directions above. Make sure to follow the steps to verify the dependencies have been correctly installed.
-3. Download python v12 and PhageScanner. Install Phage scanner using `python -m pip install -r requirements.txt` from the root directory.
-4. From there, everything should be set! You can start testing the examples.
+3. Install Python v12 and PhageScanner:
+    - Install Phage scanner using `python -m pip install -r requirements.txt` from the root directory.
+
+After these steps, your system should be ready to test the examples provided by PhageScanner.
