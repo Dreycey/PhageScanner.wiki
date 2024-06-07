@@ -10,7 +10,7 @@ PhageScanner incorporates several command line tools within its pipeline, many o
 Directions for installing these dependencies are provided for Mac, Linux, and Windows:
 
 - Installation Directions for Linux and Mac
-    - [Using miniconda](https://github.com/Dreycey/PhageScanner/wiki/Installing-command-line-tool-dependencies#using-anaconda)
+    - [Using miniconda](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner#using-anaconda)
 - Installation Directions for Windows
     - [Using Docker to install PhageScanner (and dependencies)](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner#using-docker-to-install-phagescanner)
     - [Using Linux Subsystem for Windows (WSL)](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner#using-docker-to-install-phagescanner)
