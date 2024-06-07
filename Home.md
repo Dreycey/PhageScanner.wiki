@@ -1,17 +1,24 @@
-Thank you for your interest in PhageScanner! This wiki contains information on installing and running the tool, in addition to examples of usage. Overall, this wiki can be used as the official documentation for the tool and will improve over time. If you'd like to quickly get started without visiting the other Wiki pages, please visit the [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start) Wiki page first.
+# Welcome to the PhageScanner Wiki!
 
-## **Installation**
-**NOTE**: PhageScanner is only available on 64-bit macos and Ubuntu linux. To run the tool on windows, we recommend using the provided Docker image OR installing the *Ubuntu* Windows Subsystem for Linux (WSL). This limitation is due to some of the underlying tools PhageScanner uses, including: cd-hit, phanotate, and megahit. These all have C++ dependencies that are not inherently available on windows.
+Thank you for your interest in PhageScanner! This wiki serves as the official documentation and will be continuously updated. It contains comprehensive details on how to install, configure, and use PhageScanner, along with practical examples. For a quick start, you may prefer to begin with our [Quick Start Guide](https://github.com/Dreycey/PhageScanner/wiki/Quick-Start).
+
+## Installation
+**NOTE**: PhageScanner is compatible with 64-bit macOS and Ubuntu Linux only. For Windows users, we recommend using the Docker image or installing the Ubuntu Windows Subsystem for Linux (WSL), due to certain C++ dependencies in tools like cd-hit, phanotate, and megahit, which are not natively supported on Windows.
 
 * [PhageScanner Installation Guide](https://github.com/Dreycey/PhageScanner/wiki/Installation-guide-for-PhageScanner)
 
-## **Using Each Pipeline**
-There are three fundamental pipelines in the PhageScanner tool. Each of these pipelines feeds into the next: (1) Download the training dataset, (2) Training the machine learning models, (3) Using the models to annotate genomes and metagenomics datasets. Each pipelines is configurable to allow end-users extreme flexibility in creating new models to predict new variations of protein classes (ex. "Toxic Protein", "Phage Virion Protein", "Lysogenic").
+## Using the Pipelines
+PhageScanner incorporates three main pipelines, each designed to seamlessly lead into the next:
+1. **Download Pipeline**: Sets up the local database of proteins.
+2. **Training Pipeline**: Handles the training of machine learning models.
+3. **Prediction Pipeline**: Applies models to annotate genomes and metagenomics datasets.
+
+These pipelines support extensive customization to suit various research needs, such as predicting different protein classes like "Toxic Protein" or "Phage Virion Protein".
 
 * [Step 1 - Database Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Building-the-Local-Database-of-proteins)
 * [Step 2 - Training Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Training-and-Testing-ML-models)
 * [Step 3 - Predict Pipeline](https://github.com/Dreycey/PhageScanner/wiki/Run-on-metagenomic-data,-genomes-or-proteins)
 
-Each pipeline also allows for using configuration files which allow for the flexibily defining the protein classes to predict, and the models and feature extractors to use. See the below page for information on how to set up and use these configuration files:
+For details on how to configure these pipelines using configuration files, refer to:
 
-* [Step 0 - Configuration Files](https://github.com/Dreycey/PhageScanner/wiki/PhageScanner-Configuration-Files)
+* [Configuration Files](https://github.com/Dreycey/PhageScanner/wiki/PhageScanner-Configuration-Files)
