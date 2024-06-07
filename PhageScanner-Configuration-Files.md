@@ -68,4 +68,17 @@ There are many feature extractors available in the PhageScanner pipeline. This a
 | Hashed Sequence                  | `HASH_SEQ`           | Configurable (e.g., 50)         | Creates a hashed feature vector of the protein sequence to manage large data efficiently.       |
 | Protein Sequence                 | `PROTEINSEQ`         | Sequence length                 | Returns the raw sequence of the protein without any transformation.                             |
 
+# Options for Models
+
+| Name                    | Model Specifier       | Description                                                                                          |
+|-------------------------|-----------------------|------------------------------------------------------------------------------------------------------|
+| Support Vector Machine  | `SVM`                 | A support vector machine model typically used for classification tasks.                              |
+| Feedforward Neural Network | `FFNN`            | A basic multilayer perceptron model, often used for multiclass classification in bioinformatics.     |
+| Multinomial Naive Bayes | `MULTINAIVEBAYES`     | Applies Naive Bayes classification method suitable for multinomially distributed data.               |
+| Gradient Boosting       | `GRADBOOST`           | Employs a gradient boosting framework for robust predictive modeling.                                |
+| Random Forest           | `RANDOMFOREST`        | Utilizes an ensemble of decision trees to improve prediction accuracy and control over-fitting.      |
+| BLAST                   | `BLAST`               | Uses BLAST for comparative analysis to classify sequences based on database matches.                 |
+| Logistic Regression     | `LOGREG`              | Implements logistic regression, a common statistical model for binary classification.                 |
+| Convolutional Neural Network | `CNN`            | A deep learning model that uses convolutional layers to process data in a grid-like topology.        |
+| Recurrent Neural Network| `RNN`                 | A deep learning model particularly good at processing sequences and time-series data.                |
 
