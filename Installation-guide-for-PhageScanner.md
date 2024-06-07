@@ -61,6 +61,11 @@ docker run --rm dreyceyalbin/phagescanner --help
 ### Building Docker image locally
 The docker image can be built locally to allow for more flexibility. There are two steps involved in this process:
 
+* Download Docker:
+    - Installation Instructions for Mac: [https://docs.docker.com/desktop/install/mac-install/](https://docs.docker.com/desktop/install/mac-install/)
+    - Installation Instructions for Ubuntu: [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+    - Installation Instructions for Windows: [https://docs.docker.com/desktop/install/windows-install/](https://docs.docker.com/desktop/install/windows-install/)
+
 * Navigate to the `Docker/` directory and build the image:
 ```
 docker build -t dreyceyalbin/phagescanner .
